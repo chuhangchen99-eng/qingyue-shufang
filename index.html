@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090817">
 <meta property="og:title" content="轻阅书房 · 轻小说发现引擎">
-<meta property="og:description" content="发现下一本值得阅读的轻小说。精选书目、公开资料与持续更新。">
+<meta property="og:description" content="发现你的美好世界。以心情和兴趣探索轻小说，遇见下一段喜欢的故事。">
 <meta property="og:type" content="website">
-<meta name="description" content="轻阅书房：轻小说发现、作品详情、出版社资料、专题推荐与持续更新的公开书目。">
+<meta name="description" content="轻阅书房：发现你的美好世界。探索轻小说作品、官方出版资料、专题推荐与持续更新的公开书目。">
 <title>轻阅书房 · 轻小说发现引擎 v4.8</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,6 +216,45 @@ body{background-attachment:fixed}
 #recentShelf .card{min-width:0}
 @media(prefers-reduced-motion:reduce){.editorial-card,.resource-link{transition:none!important}}
 
+
+/* v4.9 discovery polish: clearer hierarchy, breathing room, and designed fallback jackets */
+.hero{padding-top:62px;padding-bottom:46px;gap:34px}
+.hero h1{max-width:650px;font-size:clamp(38px,5.2vw,64px);letter-spacing:-1.8px}
+.hero p{font-size:15px;max-width:620px}
+.hero-art{min-height:390px;border-radius:30px;background-image:linear-gradient(135deg,#100b2b35,#140e2d55),url("assets/twilight-library.webp");background-position:center;background-size:cover}
+.hero-art:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff2b;border-radius:23px;pointer-events:none}
+.hero-book{width:158px;height:210px;box-shadow:18px 22px 40px #08061588,0 0 35px #d6b5ff55;transform:rotate(-6deg);background:linear-gradient(145deg,#9d80dfed,#edafd0ed)}
+.hero-art .mascot-wrap{transform:scale(1.06);filter:drop-shadow(0 12px 22px #08061566)}
+.section{padding-top:30px;padding-bottom:36px}
+.section-head{margin-bottom:22px}
+.section h2{font-size:25px;letter-spacing:.2px}
+.sub{line-height:1.7}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.card{border-radius:19px;background:linear-gradient(180deg,#211b3aee,#141226f5);border-color:#bba7ee2c;box-shadow:0 12px 30px #05030d38;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.card:hover{transform:translateY(-6px);border-color:#c7a9ff88;box-shadow:0 20px 38px #05030d70,0 0 0 1px #c7a9ff22}
+.cover{aspect-ratio:.72}
+.cover-title{font-size:20px;line-height:1.45;text-wrap:balance;text-shadow:0 2px 12px #34214d66}
+.cover.missing-cover{background:
+  radial-gradient(circle at 78% 17%,#fff9 0 1px,transparent 3px),
+  radial-gradient(circle at 18% 78%,#fff7 0 1px,transparent 3px),
+  linear-gradient(145deg,var(--c1,#9b8add),var(--c2,#eaa2c5));}
+.cover.missing-cover:before{width:76%;height:76%;border:1px solid #fff7;box-shadow:0 0 0 8px #ffffff0b,0 0 35px #ffffff20}
+.cover.missing-cover:after{width:58%;height:58%;border:1px solid #fff5}
+.cover.missing-cover .cover-title{max-width:78%;padding:18px 12px;border-top:1px solid #ffffff66;border-bottom:1px solid #ffffff66;background:linear-gradient(90deg,transparent,#ffffff18,transparent);font-size:clamp(15px,1.5vw,20px)}
+.cover-missing-note{position:absolute;bottom:12px;left:9px;right:9px;z-index:1;text-align:center;font-size:9px;letter-spacing:.5px;color:#fffde6d9;text-shadow:0 1px 5px #35234c;padding:6px 5px;border-radius:9px;background:#24163c55;border:1px solid #ffffff22}
+.card-body{padding:16px 16px 17px;gap:10px}
+.card h3{font-size:15px;min-height:45px}
+.card .desc{line-height:1.75;color:#c9c1df}
+.card-foot{gap:8px}
+.smallbtn{border-radius:11px}
+.tip-strip,.daily-card{border-radius:18px}
+.editorial-grid{gap:18px}
+.editorial-card{min-height:150px;border-radius:20px}
+#qy-companion{filter:drop-shadow(0 10px 24px #08061566)}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.hero{grid-template-columns:1fr;padding-top:34px}.hero-art{min-height:260px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.section{padding-top:22px;padding-bottom:26px}.cover-title{font-size:16px}.card-body{padding:12px}.card h3{font-size:13px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.cover{aspect-ratio:.68}}
+
 </style></head>
 <body>
 
@@ -242,8 +281,8 @@ body{background-attachment:fixed}
 </div></header>
 <main class="wrap">
 <section class="hero" id="hero">
-<div><div class="eyebrow">✧ LIGHT NOVEL DISCOVERY · PUBLIC CATALOG ✧</div><h1>下一本，<span>读点什么？</span></h1>
-<p>一个持续整理与更新的轻小说发现站。浏览新书目、查找作品资料、收藏感兴趣的故事；从青春校园到异世界冒险，找到下一段故事。</p>
+<div><div class="eyebrow">✧ FIND YOUR LITTLE WORLD · 轻小说灵感书房 ✧</div><h1>发现你的，<span>美好世界。</span></h1>
+<p>从喜欢的氛围出发，遇见让你心动的故事。无论是青春校园、细腻日常，还是奇幻旅途，这里总有一个世界正等你发现。</p>
 <div class="searchbox"><input id="q" placeholder="试试：青春校园、心理描写、异世界冒险……" autocomplete="off"><button class="primary" id="searchBtn">开始探索　⌕</button></div>
 <div class="chips" id="quickTags"><button class="chip" data-tag="青春">青春</button><button class="chip" data-tag="校园">校园</button><button class="chip" data-tag="恋爱">恋爱</button><button class="chip" data-tag="心理描写">心理描写</button><button class="chip" data-tag="异世界">异世界</button><button class="chip" data-tag="冒险">冒险</button><button class="chip" data-tag="治愈">治愈</button></div>
 </div>
@@ -261,10 +300,10 @@ body{background-attachment:fixed}
 </section>
 <section class="section" style="padding-top:0;padding-bottom:8px">
 <div class="tip-strip"><div class="tip-icon">💡</div><div class="tip-copy"><b id="tipTitle">轻阅小贴士</b><span id="tipText">不知道从哪里开始？先选一种你今天想体验的故事氛围吧。</span></div><button class="tip-next" id="nextTip">换一条 ✦</button></div>
-<div class="daily-card"><div class="daily-stamp">🎀</div><div class="daily-info"><small>今日随机推荐 · DAILY PICK</small><b id="dailyTitle">正在为你挑选故事…</b><span id="dailyReason">也许下一本喜欢的作品就在这里。</span></div><button class="smallbtn" id="dailyOpen">看看作品 ↗</button></div>
+<div class="daily-card"><div class="daily-stamp">🎀</div><div class="daily-info"><small>今日邂逅 · A LITTLE DISCOVERY</small><b id="dailyTitle">正在为你挑选故事…</b><span id="dailyReason">也许下一本喜欢的作品就在这里。</span></div><button class="smallbtn" id="dailyOpen">看看作品 ↗</button></div>
 </section>
 <section class="section" id="publicUpdates">
-<div class="section-head"><div><h2>最近收录</h2><div class="sub">自动整理公开书目数据 · 定期更新，来源可追溯</div></div><div class="sub" id="catalogUpdated">正在读取目录更新时间…</div></div>
+<div class="section-head"><div><h2>新朋友来到书架</h2><div class="sub">自动整理公开书目数据 · 定期更新，来源可追溯</div></div><div class="sub" id="catalogUpdated">正在读取目录更新时间…</div></div>
 <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
 <div><b style="font-size:15px">轻阅书房公开书目</b><div class="sub" id="catalogSummary" style="margin-top:5px">正在同步最新目录…</div></div>
 <div class="toolbar"><a class="smallbtn" href="https://anilist.co/search/manga?format=NOVEL" target="_blank" rel="noopener" style="text-decoration:none">AniList 公开目录 ↗</a><a class="smallbtn" href="https://www.kadokawa.co.jp/" target="_blank" rel="noopener" style="text-decoration:none">出版社资料 ↗</a></div>
@@ -390,7 +429,29 @@ curated.push(
 );
 
 const knownAliases={"bunny": ["Rascal Does Not Dream", "Seishun Buta Yarou Series"], "oregairu": ["My Youth Romantic Comedy Is Wrong, As I Expected", "Yahari Ore no Seishun Love Comedy wa Machigatteiru"], "tomozaki": ["Bottom-Tier Character Tomozaki", "Jaku-Chara Tomozaki-kun"], "chitose": ["Chitose-kun wa Ramune Bin no Naka"], "angel": ["The Angel Next Door Spoils Me Rotten", "Otonari no Tenshi-sama"], "horimiya": ["Horimiya"], "spice": ["Spice and Wolf", "Ookami to Koushinryou"], "sao": ["Sword Art Online"], "rezero": ["Re:Zero - Starting Life in Another World"], "mushoku": ["Mushoku Tensei: Jobless Reincarnation"], "konosuba": ["KonoSuba: God's Blessing on This Wonderful World!"], "bookworm": ["Ascendance of a Bookworm", "Honzuki no Gekokujou"], "monogatari": ["Monogatari Series"], "hyouka": ["Hyouka"], "haruhi": ["The Melancholy of Haruhi Suzumiya"], "86": ["86—Eighty Six—", "Eighty Six"], "threeDays": ["Three Days of Happiness", "Mikkakan no Koufuku"], "dragon": ["Toradora!"]};
-curated.forEach(b=>{b.aliases=[...(b.aliases||[]),...(knownAliases[b.id]||[])];});
+const extraCoverAliases = {
+  "angel":["The Angel Next Door Spoils Me Rotten","Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken"],
+  "horimiya":["Horimiya","Hori-san to Miyamura-kun"],
+  "spice":["Spice and Wolf","Ookami to Koushinryou"],
+  "sao":["Sword Art Online","ソードアート・オンライン"],
+  "rezero":["Re:Zero kara Hajimeru Isekai Seikatsu","Re:Zero − Starting Life in Another World"],
+  "mushoku":["Mushoku Tensei: Isekai Ittara Honki Dasu"],
+  "konosuba":["Kono Subarashii Sekai ni Shukufuku wo!","Konosuba"],
+  "bookworm":["Honzuki no Gekokujou","Ascendance of a Bookworm"],
+  "monogatari":["Monogatari Series","Bakemonogatari"],
+  "hyouka":["Hyouka","Koten-bu Series"],
+  "haruhi":["Suzumiya Haruhi no Yuuutsu","The Melancholy of Haruhi Suzumiya"],
+  "86":["Eighty-Six","86 Eighty Six"],
+  "threeDays":["Mikkakan no Koufuku","Three Days of Happiness"],
+  "dragon":["Toradora!","Tora Dora"],
+  "makeine":["Makeine: Too Many Losing Heroines!","Make Heroine ga Oosugiru!"],
+  "gimai":["Gimai Seikatsu","Days with My Stepsister"],
+  "alysa":["Tokidoki Bosotto Russia-go de Dereru Tonari no Alya-san","Alya Sometimes Hides Her Feelings in Russian"],
+  "ryuo":["Ryuuou no Oshigoto!","The Ryuo's Work Is Never Done!"],
+  "datealive":["Date A Live","デート・ア・ライブ"],
+  "goldentime":["Golden Time","ゴールデンタイム"]
+};
+curated.forEach(b=>{b.aliases=[...(b.aliases||[]),...(knownAliases[b.id]||[]),...(extraCoverAliases[b.id]||[])];});
 const COVER_CACHE_KEY="qy_cover_cache_v4";
 function readCoverCache(){try{return JSON.parse(localStorage.getItem(COVER_CACHE_KEY)||"{}")}catch(e){return {}}}
 function writeCoverCache(v){try{localStorage.setItem(COVER_CACHE_KEY,JSON.stringify(v))}catch(e){}}
@@ -510,7 +571,7 @@ const $=s=>document.querySelector(s);
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function card(b,i){let colors=palette[i%palette.length],isSaved=saved.includes(String(b.id));let tags=(b.tags||[]).slice(0,4),hasCover=!!b.cover;return `<article class="card"><div class="cover ${hasCover?"has-image":"missing-cover"}" style="--c1:${colors[0]};--c2:${colors[1]}">${hasCover?`<img src="${escapeHtml(b.cover)}" data-book-id="${escapeHtml(b.id)}" alt="${escapeHtml(b.title)} 封面" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="coverImageFailed(this)"><span class="cover-source">封面：${escapeHtml(b.coverProvider||"公开书目")}</span>`:""}<span class="spark s1">✧</span><span class="spark s2">✦</span><div class="cover-title">${escapeHtml(b.title)}</div><div class="cover-missing-note">官方封面待核验 · 资料占位设计</div></div><div class="card-body"><h3>${escapeHtml(b.title)}</h3><div class="meta">${escapeHtml(b.author||"作者资料待补")} · ${escapeHtml(b.year||"年份未知")}</div><p class="desc">${escapeHtml(b.desc||"暂无中文简介，可查看外部资料来源。")}</p><div class="tags">${tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("")}</div><div class="card-foot"><button class="smallbtn" data-detail="${escapeHtml(b.id)}">作品详情 ↗</button><button class="smallbtn ${isSaved?"saved":""}" data-save="${escapeHtml(b.id)}">${isSaved?"♥ 已收藏":"♡ 收藏"}</button></div></div></article>`}
 function matches(b,q){if(!q)return true;let hay=[b.title,b.original,b.author,b.authorJp,b.category,b.publisher,...(b.aliases||[]),...(b.tags||[]),b.desc].join(" ").toLowerCase();return q.toLowerCase().split(/[ ,，、+]+/).filter(Boolean).some(term=>hay.includes(term));}
-function render(){let list=all.filter(b=>(activeCategory==="全部"||b.category===activeCategory||(b.tags||[]).includes(activeCategory))&&matches(b,currentQuery));let sort=$("#sort").value;if(sort==="title")list.sort((a,b)=>a.title.localeCompare(b.title,"zh"));if(sort==="new")list.sort((a,b)=>(b.year||0)-(a.year||0));$("#resultTitle").textContent=currentQuery?`“${currentQuery}” 的探索结果`:activeCategory==="全部"?"为你精选":activeCategory;$("#resultSub").textContent=`当前展示 ${list.length} 部作品 · 精选文库与在线书目 · 封面优先匹配公开书目，未匹配时显示明确标记的原创排版占位`;$("#bookGrid").innerHTML=list.length?list.map(card).join(""):`<div class="empty"><span style="display:block;font-size:38px;margin-bottom:10px">📖✨</span>暂时没有找到匹配作品。<br>小书灵建议：试试“校园”“奇幻”这类更宽泛的关键词，或继续发现新书目。</div>`;$("#loadMore").classList.toggle("hidden",!!currentQuery&&list.length>0);$("#bookGrid").querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));$("#bookGrid").querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));}
+function render(){let list=all.filter(b=>(activeCategory==="全部"||b.category===activeCategory||(b.tags||[]).includes(activeCategory))&&matches(b,currentQuery));let sort=$("#sort").value;if(sort==="title")list.sort((a,b)=>a.title.localeCompare(b.title,"zh"));if(sort==="new")list.sort((a,b)=>(b.year||0)-(a.year||0));$("#resultTitle").textContent=currentQuery?`“${currentQuery}” 的探索结果`:activeCategory==="全部"?"故事正在发光":activeCategory;$("#resultSub").textContent=`当前展示 ${list.length} 部作品 · 精选文库与在线书目 · 封面优先匹配公开书目，未匹配时显示明确标记的原创排版占位`;$("#bookGrid").innerHTML=list.length?list.map(card).join(""):`<div class="empty"><span style="display:block;font-size:38px;margin-bottom:10px">📖✨</span>暂时没有找到匹配作品。<br>小书灵建议：试试“校园”“奇幻”这类更宽泛的关键词，或继续发现新书目。</div>`;$("#loadMore").classList.toggle("hidden",!!currentQuery&&list.length>0);$("#bookGrid").querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));$("#bookGrid").querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));}
 function toggleSave(id){
   id=String(id);
   saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
