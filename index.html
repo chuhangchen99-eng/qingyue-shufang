@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090817">
+<meta property="og:title" content="轻阅书房 · 轻小说发现引擎">
+<meta property="og:description" content="发现下一本值得阅读的轻小说。精选书目、公开资料与持续更新。">
+<meta property="og:type" content="website">
+<meta name="description" content="轻阅书房：轻小说发现、作品详情、出版社资料、专题推荐与持续更新的公开书目。">
+<title>轻阅书房 · 轻小说发现引擎 v4.8</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f5f1ff;--muted:#b8b1d1;--paper:#090817;--panel:#17152a;--line:#34304f;--purple:#9a86ff;--pink:#ff9fce;--cyan:#87d9ee;--shadow:0 18px 55px #02010c88}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 4%,#33245f99 0,transparent 32%),radial-gradient(ellipse at 88% 16%,#173b5b66 0,transparent 30%),linear-gradient(180deg,#090817 0%,#111027 48%,#0a0a18 100%);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("assets/library-night.webp") center 8%/cover no-repeat;opacity:.26;mask-image:linear-gradient(to bottom,#000 0%,#000 28%,transparent 78%);z-index:0}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 20%,#9a75ff22 0 1px,transparent 2px),radial-gradient(circle at 70% 30%,#fff7d922 0 1px,transparent 2px);background-size:190px 170px,230px 210px;opacity:.65;z-index:0}
+body>*{position:relative;z-index:1}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 26px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;background:#090817d9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#a78bfa,#f39bc6);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 22px #9d7ad877}
+nav{display:flex;gap:8px}nav button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:12px}nav button.active,nav button:hover{background:#6d5bd633;color:#d6caff}
+.hero{padding:52px 0 38px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px}.eyebrow{color:#8a6cce;font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.18;margin:14px 0 15px;letter-spacing:-1.5px}.hero h1 span{background:linear-gradient(90deg,#8868db,#ed8db8);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.9;max-width:590px;margin:0 0 24px}
+.searchbox{display:flex;gap:8px;background:#17152be8;border:1px solid #5d527d;border-radius:18px;padding:8px;box-shadow:var(--shadow);max-width:680px}.searchbox input{border:0;background:transparent;outline:0;flex:1;min-width:0;padding:10px 12px;color:var(--ink)}.primary{border:0;color:white;font-weight:700;padding:12px 22px;border-radius:13px;background:linear-gradient(110deg,#8064d8,#bd83d8);box-shadow:0 8px 18px #9271d83b}.hero-art{min-height:340px;border-radius:26px;background:linear-gradient(90deg,#09081720,#09081755),url("assets/library-night.webp") center/cover;position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:var(--shadow);border:1px solid #ffffff20}.orb{position:absolute;border-radius:50%;filter:blur(1px)}.orb.a{width:210px;height:210px;background:#fff9;left:12%;top:8%}.orb.b{width:130px;height:130px;background:#b9a2ef88;right:7%;bottom:0}.hero-book{position:relative;width:150px;height:196px;border-radius:9px 16px 16px 9px;background:linear-gradient(145deg,#8d73d6dd,#e89fc7dd);box-shadow:16px 18px 30px #5c46734a;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:14px;border:5px solid #ffffff70}.hero-book:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:#ffffff60}.hero-book b{font-size:28px;line-height:1.35}.hero-book small{margin-top:12px;letter-spacing:3px}.floating{position:absolute;background:#fffdfbdb;border:1px solid white;padding:9px 13px;border-radius:14px;color:#77659d;font-size:12px;box-shadow:var(--shadow)}.f1{top:22px;right:25px}.f2{bottom:25px;left:20px}
+.section{padding:24px 0 30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}.section h2{font-size:23px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 6px}.chip{border:1px solid #ffffff22;background:#17152bc9;color:#c5bddf;padding:9px 15px;border-radius:999px;font-size:13px}.chip.active,.chip:hover{background:#6d5bd644;color:#fff;border-color:#9a86ff}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 17px}.card{background:linear-gradient(180deg,#1b1930,#131226);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #51417b0a;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #51417b18}.cover{height:auto;aspect-ratio:.69;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:white;overflow:hidden;background:linear-gradient(145deg,var(--c1,#9b8add),var(--c2,#eaa2c5));isolation:isolate}.cover:before,.cover:after{content:"";position:absolute;border:1px solid #ffffff50;border-radius:50%;width:180px;height:180px;z-index:-1}.cover:after{width:120px;height:120px}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;transition:transform .35s}.card:hover .cover img{transform:scale(1.035)}.cover.has-image .cover-title,.cover.has-image .spark{display:none}.cover-title{z-index:1;font-size:19px;font-weight:800;line-height:1.5;text-shadow:0 2px 10px #43305b44;max-width:220px}.cover .spark{position:absolute;font-size:28px;opacity:.8}.spark.s1{top:13px;right:18px}.spark.s2{bottom:9px;left:17px}.card-body{padding:13px 13px 14px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{font-size:14px;margin:0;line-height:1.5;min-height:42px}.desc{-webkit-line-clamp:2;min-height:42px}.cover-source{position:absolute;right:7px;bottom:7px;z-index:3;padding:3px 6px;border-radius:5px;background:#090817cc;color:#fff;font-size:9px;opacity:0;transition:.2s}.card:hover .cover-source{opacity:1}.card h3{font-size:15px;margin:0;line-height:1.5}.meta{font-size:11px;color:#958da7}.desc{font-size:12px;line-height:1.75;color:#746d85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:63px}.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:10px;padding:4px 8px;background:#f5f1fc;border-radius:7px;color:#806eb0}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}.smallbtn{border:1px solid #ffffff2c;background:#211e38;color:#d0c4ff;padding:7px 10px;border-radius:9px;font-size:11px}.smallbtn.saved{background:#fff0f6;color:#d56d9e;border-color:#f7d5e5}
+.panel{background:#17152a;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 8px 25px #51417b08}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#17152a;color:var(--ink);outline:0}.toolbar input{min-width:220px;flex:1}.status{color:var(--muted);font-size:12px;margin:12px 0}.empty{grid-column:1/-1;text-align:center;padding:48px 15px;color:var(--muted);background:#17152a;border:1px dashed #ddd3ef;border-radius:18px}.loadrow{text-align:center;padding:25px}.footer{margin-top:50px;background:#070713;padding:30px 0;color:#8d86aa;font-size:12px;line-height:1.9}.modal{position:fixed;inset:0;background:#27203988;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:#17152a;color:var(--ink);max-width:680px;width:100%;max-height:88vh;overflow:auto;border-radius:22px;padding:24px;box-shadow:0 20px 80px #1f173344}.dialog-top{display:flex;justify-content:space-between;gap:15px}.dialog h2{margin:0 0 8px}.close{border:0;background:#292541;border-radius:10px;width:36px;height:36px;color:#766b91}.detail-desc{line-height:1.9;color:#6f687f;font-size:14px}.hidden{display:none!important}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}.hero-art{min-height:230px}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}.cover{aspect-ratio:.7}.wrap{padding:0 16px}header{height:64px}.brand{font-size:18px}nav button{padding:8px;font-size:12px}.hero{padding:39px 0 24px;grid-template-columns:1fr}.hero-art{min-height:190px}.hero-book{width:110px;height:145px}.hero-book b{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cover{height:145px}.cover-title{font-size:16px}.card-body{padding:11px}.card h3{font-size:13px}.desc{font-size:11px;min-height:58px}.section h2{font-size:20px}.section-head{align-items:start;flex-direction:column}.searchbox{border-radius:15px}.searchbox .primary{padding:10px 14px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.cover{height:128px}}
+
+.mascot-wrap{position:absolute;left:7%;bottom:8px;z-index:2;display:flex;align-items:end;gap:7px;pointer-events:none}
+.mascot{width:78px;height:92px;filter:drop-shadow(0 8px 10px #59477930);animation:floaty 3.8s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.speech{background:#fffdfd;border:1px solid #eee4f8;border-radius:14px 14px 14px 4px;padding:8px 10px;color:#78689b;font-size:11px;max-width:145px;box-shadow:0 7px 20px #584a7712;margin-bottom:30px}
+.tip-strip{display:flex;align-items:center;gap:13px;background:linear-gradient(100deg,#211b3cdd,#32213bdf 60%,#142d3cdd);border:1px solid #ffffff20;border-radius:17px;padding:13px 16px;margin:6px 0 18px}
+.tip-icon{width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:#ffffff18;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px #6c55951a}
+.tip-copy{font-size:12px;line-height:1.65;color:#756a91;flex:1}.tip-copy b{color:#66518f;display:block;font-size:13px}
+.tip-next{border:1px solid #e3d7f3;background:#ffffffb8;color:#7965ad;border-radius:10px;padding:7px 10px;font-size:11px}
+.daily-card{display:flex;align-items:center;gap:14px;background:#17152ae8;border:1px solid var(--line);border-radius:18px;padding:13px 16px;margin:0 0 18px;box-shadow:0 7px 20px #51417b08}
+.daily-stamp{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ffe6f1,#eee5ff);display:grid;place-items:center;font-size:23px;flex:0 0 48px}
+.daily-info{flex:1;min-width:0}.daily-info small{color:#a18bbf;font-size:10px;letter-spacing:1px;font-weight:800}.daily-info b{display:block;font-size:14px;margin:2px 0}.daily-info span{font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#342b4c;color:white;border-radius:999px;padding:11px 17px;font-size:12px;box-shadow:0 10px 30px #241a3c38;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){.mascot-wrap{left:2%;bottom:3px;transform:scale(.78);transform-origin:bottom left}.speech{max-width:120px}.tip-strip{align-items:flex-start;padding:11px}.daily-card{padding:11px}}
+
+
+/* v4.5: layered night-sky atmosphere */
+#qy-atmosphere{position:fixed!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+#qy-atmosphere .moon{position:absolute;right:10%;top:105px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9df,#e8d9ff 55%,#a89bdc 100%);box-shadow:0 0 35px #cbbaff88,0 0 110px #8e7bff33;opacity:.58}
+#qy-atmosphere .moon:after{content:"";position:absolute;width:105px;height:105px;left:27px;top:-15px;border-radius:50%;background:#111027}
+#qy-atmosphere .cloud{position:absolute;width:260px;height:65px;border-radius:50%;filter:blur(24px);opacity:.13;background:#a98aff;animation:cloud-drift 38s ease-in-out infinite alternate}
+#qy-atmosphere .cloud.c1{left:-55px;top:28%;}.cloud.c2{right:-70px;top:57%;background:#6bd2ec;animation-duration:47s}
+@keyframes cloud-drift{from{transform:translateX(-30px)}to{transform:translateX(90px)}}
+#qy-atmosphere .stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff 55%,transparent 70%),radial-gradient(1px 1px at 32% 38%,#f5d9ff 55%,transparent 70%),radial-gradient(2px 2px at 74% 17%,#fff 55%,transparent 70%),radial-gradient(1px 1px at 86% 44%,#d9edff 55%,transparent 70%),radial-gradient(1px 1px at 55% 68%,#fff 55%,transparent 70%);background-size:320px 260px;opacity:.55;animation:star-shift 70s linear infinite}
+@keyframes star-shift{to{background-position:320px 260px}}
+#qy-atmosphere .shooting-star{position:absolute;top:18%;left:-140px;width:120px;height:1px;background:linear-gradient(90deg,transparent,#fff,#c9b5ff,transparent);transform:rotate(-22deg);filter:drop-shadow(0 0 5px #cbbaff);animation:shoot 13s linear infinite}
+#qy-atmosphere .shooting-star.s2{top:42%;animation-delay:7s;animation-duration:17s;opacity:.65}
+@keyframes shoot{0%,68%{translate:0 0;opacity:0}70%{opacity:1}83%{translate:125vw 150px;opacity:0}100%{translate:125vw 150px;opacity:0}}
+#qy-petals{position:fixed!important;inset:0;z-index:2!important;pointer-events:none;overflow:hidden}
+.qy-petal{position:absolute;top:-35px;width:13px;height:19px;border-radius:90% 5% 90% 5%;background:linear-gradient(145deg,#ffd8ecdd,#d9c7ffbb);filter:drop-shadow(0 2px 5px #d9b5ff55);animation:petal-fall linear infinite}
+@keyframes petal-fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.85}85%{opacity:.7}100%{transform:translate3d(120px,110vh,0) rotate(540deg);opacity:0}}
+#qy-atmosphere .book-float{position:absolute;left:4%;bottom:12%;font-size:24px;opacity:.15;animation:book-hover 8s ease-in-out infinite}
+@keyframes book-hover{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-18px) rotate(7deg)}}
+body{background-attachment:fixed}
+.hero-art{box-shadow:0 25px 90px #05030f99,0 0 0 1px #ffffff18}
+.floating{background:#17152bd9;color:#d8ccff;border-color:#ffffff2b;backdrop-filter:blur(12px)}
+.tip-copy{color:#d0c8e5}.tip-copy b{color:#f4eaff}.tip-next{background:#25213e;color:#e0d4ff;border-color:#66558d}
+.daily-stamp{background:linear-gradient(145deg,#4b3d72,#754d79);color:#fff}
+.desc{color:#c0b8d4}.tag{background:#302943;color:#d8c8ff}.meta{color:#b7aacd}
+.empty{border-color:#62577c;color:#c8bedc}
+/* original desktop companion */
+#qy-companion{position:fixed!important;right:24px;bottom:18px;z-index:45!important;width:178px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;user-select:none}
+#qy-companion .pet-bubble{pointer-events:auto;max-width:178px;background:#17142deF;color:#f6efff;border:1px solid #a997e866;border-radius:16px 16px 4px 16px;padding:10px 12px;font-size:11px;line-height:1.55;box-shadow:0 10px 35px #02010c99;backdrop-filter:blur(14px);opacity:0;transform:translateY(8px);transition:.25s}
+#qy-companion:hover .pet-bubble,#qy-companion.talking .pet-bubble{opacity:1;transform:translateY(0)}
+#qy-companion .pet-stage{pointer-events:auto;width:112px;height:142px;position:relative;cursor:grab;filter:drop-shadow(0 10px 14px #02010c99);animation:pet-idle 4s ease-in-out infinite;transform-origin:bottom center}
+#qy-companion .pet-stage:active{cursor:grabbing}
+#qy-companion .pet-stage svg{width:100%;height:100%;overflow:visible}
+#qy-companion .pet-stage .blink{transform-origin:center;animation:pet-blink 5s infinite}
+#qy-companion .pet-stage .ear{transform-origin:50% 100%;animation:ear-sway 4s ease-in-out infinite}
+#qy-companion .pet-stage .arm{transform-origin:27px 80px;animation:pet-wave 5s ease-in-out infinite}
+@keyframes pet-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pet-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes ear-sway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes pet-wave{0%,82%,100%{transform:rotate(0)}86%,94%{transform:rotate(-22deg)}90%{transform:rotate(8deg)}}
+#qy-companion .pet-controls{pointer-events:auto;display:flex;gap:5px;opacity:.0;transition:.2s}
+#qy-companion:hover .pet-controls{opacity:1}
+#qy-companion .pet-controls button{border:1px solid #ffffff2a;background:#17142ddd;color:#e6dcff;border-radius:20px;padding:5px 9px;font-size:10px;cursor:pointer}
+#qy-companion.minimized{width:auto}
+#qy-companion.minimized .pet-bubble,#qy-companion.minimized .pet-stage{display:none}
+#qy-companion.minimized .pet-controls{opacity:1}
+#qy-companion.minimized .pet-controls button{font-size:11px;padding:8px 12px}
+@media(max-width:650px){#qy-companion{right:8px;bottom:8px;transform:scale(.78);transform-origin:bottom right}#qy-atmosphere .moon{width:68px;height:68px;top:82px;right:6%}#qy-atmosphere .moon:after{width:65px;height:65px;left:17px;top:-10px}}
+@media(prefers-reduced-motion:reduce){#qy-atmosphere *,#qy-petals *,#qy-companion *{animation:none!important;transition:none!important}}
+
+
+/* v4.6: expressive chibi desktop mascot */
+#qy-companion{width:224px;right:22px;bottom:12px;gap:2px}
+#qy-companion .pet-bubble{max-width:214px;font-size:12px;line-height:1.65;border-radius:17px 17px 5px 17px;padding:10px 13px;background:linear-gradient(145deg,#211a39f2,#382344ed);border:1px solid #f1b8e966;box-shadow:0 8px 28px #08041488}
+#qy-companion .pet-stage{width:190px;height:210px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 12px 10px #08041466);animation:chibi-bob 3.4s ease-in-out infinite;touch-action:none}
+#qy-companion .pet-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;user-select:none;-webkit-user-drag:none;transition:transform .22s cubic-bezier(.2,.8,.2,1);transform-origin:50% 90%}
+#qy-companion .pet-stage:hover img{transform:translateY(-5px) rotate(-2deg) scale(1.035)}
+#qy-companion .pet-stage.poke img{animation:chibi-poke .55s ease}
+@keyframes chibi-bob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-8px) rotate(.7deg)}}
+@keyframes chibi-poke{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(1.09) rotate(-5deg)}55%{transform:scale(.96) rotate(4deg)}}
+#qy-companion .pet-controls{opacity:0;gap:6px;justify-content:flex-end}
+#qy-companion:hover .pet-controls,#qy-companion.talking .pet-controls{opacity:1}
+#qy-companion .pet-controls button{border:1px solid #f5c6e966;background:#332344eF;color:#ffe9f4;border-radius:16px;padding:6px 11px;font-size:11px;box-shadow:0 4px 14px #08041455}
+#qy-companion .pet-controls button:hover{background:#69456e;transform:translateY(-2px)}
+#qy-companion.minimized{width:auto}
+#qy-companion.minimized .pet-controls button{background:#30203e;color:#ffe8f4;border:1px solid #e6b9e888}
+#qy-companion .pet-bubble:after{content:"✦";position:absolute;color:#ffc5e3;font-size:13px;margin:0 0 0 5px}
+@media(max-width:650px){#qy-companion{right:4px;bottom:4px;transform:scale(.68);transform-origin:bottom right}}
+
+
+/* v4.7 editorial layout + cover integrity */
+.hero-art{background-image:linear-gradient(90deg,#09081735,#09081742),url("assets/library-night.webp");background-position:center;background-size:cover}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09081705,#09081770);pointer-events:none}
+.hero-book,.mascot-wrap,.floating{z-index:2}
+.hero-book{backdrop-filter:blur(4px);box-shadow:16px 18px 36px #05030c88,0 0 45px #e7c7ff44}
+.section-kicker{font-size:10px;letter-spacing:2px;color:#bba8ed;font-weight:800;margin-bottom:6px}
+.editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.editorial-card{position:relative;overflow:hidden;min-height:170px;border:1px solid #ffffff20;border-radius:19px;padding:19px;background:linear-gradient(135deg,#332653,#17172f);cursor:pointer;text-align:left;color:#fff;box-shadow:0 12px 32px #03020b66;transition:.22s}
+.editorial-card:hover{transform:translateY(-4px);border-color:#d5b8ff88}
+.editorial-card:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff25;border-radius:50%;right:-30px;top:-40px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}
+.editorial-card .art-mark{font-size:32px;display:block;margin-bottom:14px;filter:drop-shadow(0 4px 10px #0005)}
+.editorial-card b{display:block;font-size:16px;position:relative;z-index:1}
+.editorial-card span:last-child{display:block;font-size:11px;color:#d0c5e6;margin-top:7px;position:relative;z-index:1;line-height:1.6}
+.editorial-card:nth-child(2){background:linear-gradient(135deg,#24465a,#25203e)}
+.editorial-card:nth-child(3){background:linear-gradient(135deg,#653b61,#30203f)}
+.resource-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.resource-link{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff1c;border-radius:13px;background:#17152bd9;color:#e5dcff;text-decoration:none;transition:.2s}
+.resource-link:hover{border-color:#a891ee;background:#28203f;transform:translateY(-2px)}
+.resource-link .publisher-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#866bd4,#d88bb9);font-weight:900;color:white;flex:none}
+.resource-link b{display:block;font-size:12px}.resource-link small{display:block;color:#a9a0c3;font-size:10px;margin-top:3px}
+.cover{background-image:radial-gradient(circle at 80% 18%,#ffffff30 0 1px,transparent 2px),linear-gradient(145deg,var(--c1,#9b8add),var(--c2,#eaa2c5))}
+.cover.missing-cover .cover-title{font-size:18px;text-shadow:0 2px 12px #21132e88}
+.cover .cover-missing-note{position:absolute;bottom:9px;left:9px;right:9px;text-align:center;z-index:1;font-size:9px;letter-spacing:.4px;color:#fff9;background:#170f2a66;border:1px solid #ffffff30;border-radius:7px;padding:5px}
+.cover.has-image .cover-missing-note{display:none}
+.cover img{background:#17152a}
+.cover-source{opacity:1;right:7px;top:7px;bottom:auto;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:linear-gradient(180deg,#211d39,#121123);border-color:#ffffff1c;box-shadow:0 10px 25px #03020a55}
+.card-body{background:linear-gradient(180deg,#1b1830,#141225)}
+.card h3{color:#f5edff}.desc{color:#c0b8d4}.meta{color:#b6a9d0}.tag{background:#302943;color:#d8c8ff}
+.daily-card{background:linear-gradient(110deg,#211a3a,#2d1e38,#172c3a);border-color:#ffffff24}
+.tip-copy{color:#c8bedc}.tip-copy b{color:#f3eaff}.tip-next{background:#302747;color:#e7d8ff;border-color:#756292}
+#qy-companion .pet-controls button{font-weight:700}
+#qy-companion .pet-name{font-size:9px;letter-spacing:2px;color:#f4d9f0;text-shadow:0 2px 8px #080414;opacity:.8;margin-right:5px}
+#qy-companion .pet-hearts{position:absolute;right:8px;top:10px;pointer-events:none;color:#ffb6dc;font-size:18px;opacity:0}
+#qy-companion .pet-stage.poke .pet-hearts{animation:pet-heart-pop .8s ease-out}
+@keyframes pet-heart-pop{0%{opacity:0;transform:translateY(10px) scale(.5)}30%{opacity:1;transform:translateY(-8px) scale(1.2)}100%{opacity:0;transform:translateY(-32px) scale(.8)}}
+@media(max-width:850px){.editorial-grid{grid-template-columns:1fr 1fr}.resource-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.editorial-grid{grid-template-columns:1fr}.editorial-card{min-height:135px}.resource-grid{grid-template-columns:1fr 1fr}.cover-source{font-size:8px}}
+
+
+/* v4.8 independent work profile */
+.detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 20px}
+.detail-hero{display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;padding:24px;border:1px solid #ffffff22;border-radius:26px;background:linear-gradient(125deg,#241c3cdd,#17172eeF 60%,#1b2940dd);box-shadow:0 22px 58px #02010c88;overflow:hidden;position:relative}
+.detail-hero:after{content:"";position:absolute;right:-70px;top:-90px;width:290px;height:290px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 60px #ffffff05;pointer-events:none}
+.detail-cover-panel{width:100%;aspect-ratio:.69;position:relative;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#8e72d6,#df94bd);box-shadow:0 15px 35px #0007;align-self:start;z-index:1}
+.detail-cover-panel img{width:100%;height:100%;display:block;object-fit:cover}
+.detail-cover-placeholder{height:100%;padding:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:22px;line-height:1.5;background:radial-gradient(circle at 80% 18%,#ffffff33 0 1px,transparent 2px),linear-gradient(145deg,#8e72d6,#df94bd)}
+.detail-cover-label{position:absolute;left:8px;right:8px;bottom:8px;background:#0d0a1bcc;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:6px 8px;font-size:10px;text-align:center}
+.detail-main{position:relative;z-index:1;min-width:0}
+.detail-main h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:8px 0;color:#fff}
+.detail-original{color:#bcb0dc;font-size:14px;margin:0 0 14px;word-break:break-word}
+.detail-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.detail-tags .tag{font-size:11px;padding:6px 10px;border:1px solid #ffffff18}
+.detail-summary{font-size:14px;line-height:2;color:#ded6ed;max-width:800px;margin:0 0 20px}
+.detail-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.detail-actions a{font-size:12px;text-decoration:none}
+.detail-actions .smallbtn{font-size:12px;padding:10px 13px}
+.detail-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.fact-chip{padding:11px 12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0a;min-width:0}
+.fact-chip small{display:block;color:#a99dc6;font-size:10px;margin-bottom:4px}
+.fact-chip b{display:block;color:#f4edff;font-size:12px;overflow-wrap:anywhere}
+.detail-sections{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.detail-panel{padding:20px;border:1px solid #ffffff1e;border-radius:20px;background:linear-gradient(145deg,#1b1931ed,#121123ed);box-shadow:0 14px 36px #03020b55;min-width:0}
+.detail-panel:last-child{grid-column:1/-1}
+.detail-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.detail-panel-heading h2{font-size:19px;margin:3px 0 0}
+.detail-panel-icon{font-size:25px;filter:drop-shadow(0 4px 10px #c9a6ff55)}
+.publication-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.publication-cell{padding:11px 12px;border-radius:12px;background:#ffffff09;border:1px solid #ffffff12}
+.publication-cell small{display:block;color:#aaa0c3;font-size:10px;margin-bottom:5px}
+.publication-cell b{display:block;color:#eee6ff;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.volume-note{margin-top:12px;padding:12px 14px;border-radius:12px;background:#5a46772b;border:1px solid #b9a0ec44;color:#d8cbed;font-size:12px;line-height:1.8}
+.source-list{display:grid;gap:9px}
+.source-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14}
+.source-row b{display:block;font-size:12px;color:#f4edff}.source-row small{display:block;color:#a99fc0;font-size:10px;margin-top:4px;overflow-wrap:anywhere}
+.source-row a{color:#d7c5ff;font-size:11px;text-decoration:none;white-space:nowrap}
+.related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.related-grid .card .desc{min-height:40px}
+@media(max-width:780px){.detail-hero{grid-template-columns:180px minmax(0,1fr);gap:18px;padding:17px}.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-sections{grid-template-columns:1fr}.detail-panel:last-child{grid-column:auto}.related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.detail-hero{grid-template-columns:112px minmax(0,1fr);gap:13px;padding:13px;border-radius:18px}.detail-main h1{font-size:21px}.detail-original{font-size:11px}.detail-summary{font-size:12px;line-height:1.8;grid-column:1/-1}.detail-actions{gap:6px}.detail-actions .primary,.detail-actions .smallbtn{padding:8px;font-size:10px}.detail-facts{grid-template-columns:1fr 1fr;gap:6px}.fact-chip{padding:8px}.fact-chip b{font-size:10px}.publication-grid{grid-template-columns:1fr 1fr}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-toolbar{margin-bottom:12px}.detail-panel{padding:14px}}
+
+
+/* v4.8 mascot presentation: softer, more girlish and integrated */
+#qy-companion{width:260px;right:15px;bottom:8px;gap:2px}
+#qy-companion .pet-name{font-size:10px;letter-spacing:1.3px;color:#ffe6f4;background:#281b3fdc;border:1px solid #efb6df55;border-radius:99px;padding:4px 10px;align-self:flex-end}
+#qy-companion .pet-stage{width:225px;height:235px;filter:drop-shadow(0 12px 16px #08031399) drop-shadow(0 0 15px #e5b5ff44)}
+#qy-companion .pet-stage img{object-fit:contain;object-position:center bottom}
+#qy-companion .pet-bubble{border-radius:18px 18px 5px 18px;background:linear-gradient(145deg,#2c2048f5,#583453ed);border-color:#f4bde8aa;color:#fff2fb;font-size:12px;box-shadow:0 11px 36px #05020d99}
+#qy-companion .pet-controls{max-width:250px;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+#qy-companion .pet-controls button{background:linear-gradient(135deg,#46305f,#6b416b);border-color:#f5c5ed77;color:#fff1fa}
+#qy-companion .pet-stage:before{content:"";position:absolute;inset:10% 11% 4%;border-radius:50%;background:radial-gradient(ellipse,#f4b9e733,transparent 68%);z-index:-2}
+#qy-companion .pet-stage.poke:after{content:"♡ ✦ ♡";position:absolute;right:8%;top:12%;color:#ffc6e8;font-size:20px;text-shadow:0 3px 12px #6b3b84;animation:pet-love-pop .7s ease-out}
+@keyframes pet-love-pop{0%{opacity:0;transform:translateY(10px) scale(.5)}35%{opacity:1;transform:translateY(-8px) scale(1.2)}100%{opacity:0;transform:translateY(-28px) scale(.8)}}
+@media(max-width:650px){#qy-companion{width:210px;right:3px;bottom:3px;transform:scale(.72);transform-origin:bottom right}}
+
+
+#detailPage{scroll-margin-top:90px}#resources,#publicUpdates{scroll-margin-top:90px}
+#detailPage .primary{box-shadow:0 8px 26px #9775e655}
+#detailPage .detail-panel a:hover{text-decoration:underline}
+#recentShelf .card{min-width:0}
+@media(prefers-reduced-motion:reduce){.editorial-card,.resource-link{transition:none!important}}
+
+</style></head>
+<body>
+
+<div id="qy-atmosphere" aria-hidden="true">
+  <div class="stars"></div><div class="moon"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="shooting-star"></div><div class="shooting-star s2"></div>
+  <div class="book-float">✧ 📖</div>
+</div>
+<div id="qy-petals" aria-hidden="true"></div>
+<div id="qy-companion" aria-label="轻阅书房桌宠">
+  <div class="pet-bubble" id="qy-pet-text">晚上好。今天也来找一本值得读的故事吧。</div>
+  <div class="pet-name">✦ 小书灵 · 今日心情：好奇</div>
+  <div class="pet-stage" id="qy-pet-stage" title="点击互动，按住拖动可以移动位置">
+    <span class="pet-hearts">♡ ✦ ♡</span>
+    <img id="qy-pet-sprite" src="assets/pet/plush.webp" alt="轻阅书房原创Q版银灰发少女桌宠" draggable="false">
+  </div>
+  <div class="pet-controls"><button id="qy-pet-chat">摸摸头 ♡</button><button id="qy-pet-feed">投喂点心 🍪</button><button id="qy-pet-hug">抱抱兔兔 ♡</button><button id="qy-pet-hide">先休息</button></div>
+</div>
+
+<header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<div class="brand"><div class="logo">✦</div>轻阅书房</div>
+<nav><button class="active" data-view="home">发现</button><button data-view="updates">最新收录</button><button data-view="publishers">出版社</button><button data-view="saved">我的收藏</button><button data-view="about">关于</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" id="hero">
+<div><div class="eyebrow">✧ LIGHT NOVEL DISCOVERY · PUBLIC CATALOG ✧</div><h1>下一本，<span>读点什么？</span></h1>
+<p>一个持续整理与更新的轻小说发现站。浏览新书目、查找作品资料、收藏感兴趣的故事；从青春校园到异世界冒险，找到下一段故事。</p>
+<div class="searchbox"><input id="q" placeholder="试试：青春校园、心理描写、异世界冒险……" autocomplete="off"><button class="primary" id="searchBtn">开始探索　⌕</button></div>
+<div class="chips" id="quickTags"><button class="chip" data-tag="青春">青春</button><button class="chip" data-tag="校园">校园</button><button class="chip" data-tag="恋爱">恋爱</button><button class="chip" data-tag="心理描写">心理描写</button><button class="chip" data-tag="异世界">异世界</button><button class="chip" data-tag="冒险">冒险</button><button class="chip" data-tag="治愈">治愈</button></div>
+</div>
+<div class="hero-art"><div class="orb a"></div><div class="orb b"></div><div class="hero-book"><b>轻阅<br>书房</b><small>STORY FINDER</small></div>
+<div class="mascot-wrap"><svg class="mascot" viewBox="0 0 120 140" role="img" aria-label="原创书本精灵">
+<ellipse cx="60" cy="128" rx="34" ry="7" fill="#8b73bc" opacity=".16"/>
+<path d="M18 39 Q17 20 38 24 L58 31 L80 23 Q101 19 103 39 L101 105 Q99 117 84 113 L60 106 L35 114 Q19 116 18 101Z" fill="#fffafc" stroke="#866fc0" stroke-width="4"/>
+<path d="M60 31 L60 106" stroke="#c9b8ed" stroke-width="3"/><path d="M25 42 Q39 35 54 43 L54 96 Q38 89 25 99Z" fill="#f2eaff"/><path d="M66 43 Q82 34 96 41 L95 99 Q80 90 66 97Z" fill="#ffeaf3"/>
+<circle cx="43" cy="67" r="3.5" fill="#5b4c78"/><circle cx="78" cy="67" r="3.5" fill="#5b4c78"/><path d="M54 78 Q60 84 66 78" fill="none" stroke="#df8db2" stroke-width="3" stroke-linecap="round"/>
+<path d="M23 22 Q15 10 28 8 Q39 7 39 20 M87 20 Q92 7 103 12 Q111 18 101 28" fill="#f4c6dd" stroke="#866fc0" stroke-width="3"/>
+<path d="M17 83 Q3 75 7 65 M103 83 Q117 75 113 65 M39 115 Q33 127 25 125 M81 115 Q87 127 95 125" fill="none" stroke="#866fc0" stroke-width="4" stroke-linecap="round"/>
+<path d="M60 10 L64 2 L68 10 L77 12 L68 17 L65 25 L60 17 L52 14Z" fill="#fff4a8" stroke="#e6b75e" stroke-width="1.5"/>
+</svg><div class="speech">嗨！今天想探索什么故事？</div></div>
+<div class="floating f1">✧ 为下一段故事启程</div><div class="floating f2">♡ 找到你的心头好</div></div>
+</section>
+<section class="section" style="padding-top:0;padding-bottom:8px">
+<div class="tip-strip"><div class="tip-icon">💡</div><div class="tip-copy"><b id="tipTitle">轻阅小贴士</b><span id="tipText">不知道从哪里开始？先选一种你今天想体验的故事氛围吧。</span></div><button class="tip-next" id="nextTip">换一条 ✦</button></div>
+<div class="daily-card"><div class="daily-stamp">🎀</div><div class="daily-info"><small>今日随机推荐 · DAILY PICK</small><b id="dailyTitle">正在为你挑选故事…</b><span id="dailyReason">也许下一本喜欢的作品就在这里。</span></div><button class="smallbtn" id="dailyOpen">看看作品 ↗</button></div>
+</section>
+<section class="section" id="publicUpdates">
+<div class="section-head"><div><h2>最近收录</h2><div class="sub">自动整理公开书目数据 · 定期更新，来源可追溯</div></div><div class="sub" id="catalogUpdated">正在读取目录更新时间…</div></div>
+<div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+<div><b style="font-size:15px">轻阅书房公开书目</b><div class="sub" id="catalogSummary" style="margin-top:5px">正在同步最新目录…</div></div>
+<div class="toolbar"><a class="smallbtn" href="https://anilist.co/search/manga?format=NOVEL" target="_blank" rel="noopener" style="text-decoration:none">AniList 公开目录 ↗</a><a class="smallbtn" href="https://www.kadokawa.co.jp/" target="_blank" rel="noopener" style="text-decoration:none">出版社资料 ↗</a></div>
+</div>
+<div class="grid" id="updatesGrid" style="margin-top:16px"></div>
+</section>
+
+<section class="section" id="editorial">
+  <div class="section-head"><div><div class="section-kicker">CURATED SHELVES · EDITOR'S PICKS</div><h2>今天想读哪一种故事？</h2><div class="sub">从阅读氛围出发，而不只是按类型筛选</div></div></div>
+  <div class="editorial-grid">
+    <button class="editorial-card" data-editorial="青春"><span class="art-mark">🌸</span><b>青春与心动</b><span>校园日常、暧昧关系、成长烦恼与细腻心理描写</span></button>
+    <button class="editorial-card" data-editorial="异世界"><span class="art-mark">🌙</span><b>异世界旅行</b><span>奇幻世界、伙伴同行、冒险探索与世界观设定</span></button>
+    <button class="editorial-card" data-editorial="治愈"><span class="art-mark">☕</span><b>安静治愈系</b><span>慢节奏日常、温柔互动、生活细节与情绪陪伴</span></button>
+  </div>
+</section>
+<section class="section" id="resources">
+  <div class="section-head"><div><div class="section-kicker">OFFICIAL PUBLISHERS & CATALOGUES</div><h2>出版社与官方书目入口</h2><div class="sub">用于核对版本、作者、出版信息与正版购买渠道</div></div></div>
+  <div class="resource-grid">
+    <a class="resource-link" href="https://dengekibunko.jp/" target="_blank" rel="noopener"><span class="publisher-icon">電</span><span><b>电击文库</b><small>ASCII Media Works</small></span></a>
+    <a class="resource-link" href="https://www.kadokawa.co.jp/" target="_blank" rel="noopener"><span class="publisher-icon">K</span><span><b>KADOKAWA</b><small>作品与出版资讯</small></span></a>
+    <a class="resource-link" href="https://gagagabunko.jp/" target="_blank" rel="noopener"><span class="publisher-icon">G</span><span><b>GAGAGA 文库</b><small>小学馆轻小说品牌</small></span></a>
+    <a class="resource-link" href="https://ga.sbcr.jp/" target="_blank" rel="noopener"><span class="publisher-icon">GA</span><span><b>GA 文库</b><small>SB Creative</small></span></a>
+    <a class="resource-link" href="https://mfbunkoj.jp/" target="_blank" rel="noopener"><span class="publisher-icon">MF</span><span><b>MF 文库 J</b><small>KADOKAWA</small></span></a>
+    <a class="resource-link" href="https://sneakerbunko.jp/" target="_blank" rel="noopener"><span class="publisher-icon">S</span><span><b>角川 Sneaker 文库</b><small>KADOKAWA</small></span></a>
+    <a class="resource-link" href="https://tobooks.jp/" target="_blank" rel="noopener"><span class="publisher-icon">TO</span><span><b>TO Books</b><small>轻小说与漫画出版</small></span></a>
+    <a class="resource-link" href="https://www.kodansha.co.jp/" target="_blank" rel="noopener"><span class="publisher-icon">講</span><span><b>讲谈社</b><small>官方出版目录</small></span></a>
+  </div>
+</section>
+
+<section class="section" id="explore">
+<div class="section-head"><div><h2>按心情探索</h2><div class="sub">选择一个方向，发现与你兴趣相近的作品</div></div></div>
+<div class="chips" id="categoryTags">
+<button class="chip active" data-category="全部">全部作品</button><button class="chip" data-category="青春校园">🌸 青春校园</button><button class="chip" data-category="恋爱日常">♡ 恋爱日常</button><button class="chip" data-category="异世界冒险">⚔ 异世界冒险</button><button class="chip" data-category="心理悬疑">☾ 心理悬疑</button><button class="chip" data-category="治愈日常">☕ 治愈日常</button><button class="chip" data-category="科幻幻想">✦ 科幻幻想</button>
+</div></section>
+<section class="section" id="results">
+<div class="section-head"><div><h2 id="resultTitle">为你精选</h2><div class="sub" id="resultSub">从编辑整理的轻小说入门书单开始探索</div></div>
+<div class="toolbar"><select id="sort"><option value="match">推荐顺序</option><option value="title">名称排序</option><option value="new">新近作品优先</option></select></div></div>
+<div class="grid" id="bookGrid"></div>
+<div class="loadrow"><button class="primary" id="loadMore">从公开数据库发现更多作品 ↗</button> <button class="smallbtn" id="retryCovers">重新核验缺失封面 ↻</button><div class="status" id="apiStatus">公开书目数据按需加载；资料来源与匹配程度会在详情中标注。</div></div>
+</section>
+
+<section class="section hidden" id="detailPage">
+  <div class="detail-toolbar">
+    <button class="smallbtn" id="detailBack">← 返回书库</button>
+    <div class="sub" id="detailCrumb">作品资料 / 详情</div>
+  </div>
+  <div class="detail-hero">
+    <div class="detail-cover-panel" id="detailCover"></div>
+    <div class="detail-main">
+      <div class="section-kicker">LIGHT NOVEL · WORK PROFILE</div>
+      <h1 id="detailTitle"></h1>
+      <div class="detail-original" id="detailOriginal"></div>
+      <div class="detail-tags" id="detailTags"></div>
+      <p class="detail-summary" id="detailSummary"></p>
+      <div class="detail-actions">
+        <a class="primary" id="detailOfficial" href="#" target="_blank" rel="noopener">出版社 / 官方资料 ↗</a>
+        <button class="smallbtn" id="detailSave">♡ 加入收藏</button>
+        <button class="smallbtn hidden" id="detailRetryCover">重新匹配封面 ↻</button>
+        <button class="smallbtn" id="detailShare">分享作品 ↗</button>
+      </div>
+      <div class="detail-facts" id="detailFacts"></div>
+    </div>
+  </div>
+  <div class="detail-sections">
+    <section class="detail-panel">
+      <div class="detail-panel-heading"><div><div class="section-kicker">PUBLICATION</div><h2>出版与版本信息</h2></div><span class="detail-panel-icon">📚</span></div>
+      <div class="publication-grid" id="publicationFacts"></div>
+      <div class="volume-note" id="volumeNote"></div>
+    </section>
+    <section class="detail-panel">
+      <div class="detail-panel-heading"><div><div class="section-kicker">SOURCES & COVER</div><h2>资料来源与封面说明</h2></div><span class="detail-panel-icon">🔎</span></div>
+      <div id="detailSources"></div>
+    </section>
+    <section class="detail-panel">
+      <div class="detail-panel-heading"><div><div class="section-kicker">YOU MAY ALSO LIKE</div><h2>相似作品推荐</h2></div><span class="detail-panel-icon">✦</span></div>
+      <div class="grid related-grid" id="relatedGrid"></div>
+    </section>
+  </div>
+</section>
+
+
+<section class="section hidden" id="recentShelf">
+  <div class="section-head"><div><h2>最近看过</h2><div class="sub">继续查看你刚刚浏览过的作品</div></div></div>
+  <div class="grid" id="recentGrid"></div>
+</section>
+
+<section class="section hidden" id="about">
+<div class="panel"><h2>关于轻阅书房</h2><p class="detail-desc">轻阅书房是一个轻小说发现与书目检索工具。它帮助读者按题材、氛围、人物关系和故事风格探索作品，并提供公开书目资料与官方信息入口。本站不托管小说正文，也不提供未经授权的全文。每部精选作品提供独立资料页，收录书名、原名、作者、出版社入口、可用的公开出版信息和相似作品推荐。</p><p class="detail-desc"><b>资料更新机制：</b>精选文库随网站版本更新；公开书目由 GitHub Actions 定时读取 AniList；在线搜索可实时请求 AniList；封面核对还会尝试 Google Books 与 Open Library 的公开目录。外部数据的中文译名、分类和简介可能不完整，网站会标注来源，精选简介则由编辑整理。在线 API 是否可用取决于服务方政策、网络与访问限制。书籍卷数、最新卷和出版状态没有来源支持时会标记为待核验，不会推测填充。</p><p class="detail-desc"><b>本地功能：</b>收藏、最近浏览和桌宠位置保存在当前浏览器，不会自动跨设备同步。</p><p class="detail-desc"><b>版权说明：</b>封面、简介和书目信息的权利归原作者、出版社或相应数据提供方所有。本站尽量使用来源链接与原创概述，不复制整部作品或大段受版权保护的文案。</p></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap">轻阅书房 · 轻小说发现引擎　|　发现故事，而非托管正文。<br>外部数据由第三方公开服务提供，可能存在缺失、延迟或错误。请以出版社及官方页面为准。</div></footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-top"><div><div class="eyebrow">WORK PROFILE</div><h2 id="dTitle"></h2><div class="meta" id="dMeta"></div></div><button class="close" id="closeModal">✕</button></div><div class="tags" id="dTags" style="margin:18px 0"></div><p class="detail-desc" id="dDesc"></p><div class="toolbar"><a class="primary" id="dSource" href="#" target="_blank" rel="noopener" style="text-decoration:none">查看资料来源 ↗</a><button class="smallbtn" id="dSave">♡ 收藏作品</button></div><p class="meta" id="dNote" style="margin-top:15px"></p><p class="meta" id="dCoverSource" style="margin-top:5px"></p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const curated = [
+{ authorJp:"鴨志田一",id:"bunny",title:"青春猪头少年系列",original:"青春ブタ野郎シリーズ",author:"鸭志田一",year:2014,category:"青春校园",tags:["青春","校园","恋爱","心理描写","日常","超自然","成长"],desc:"在看似平静的校园生活中，少年与身边的人们遭遇难以解释的“青春期综合征”。故事以细腻的对话和人物心理为线索，描绘青春中的误解、孤独、亲密关系与成长。",source:"https://dengekibunko.jp/"},
+{ authorJp:"渡航",id:"oregairu",title:"我的青春恋爱物语果然有问题",original:"やはり俺の青春ラブコメはまちがっている。",author:"渡航",year:2011,category:"青春校园",tags:["青春","校园","心理描写","恋爱","社交关系","日常","成长"],desc:"不擅长融入集体的比企谷八幡，被老师安排加入侍奉部。在一次次委托与交流中，故事逐渐展开对青春、人际关系、真实与自我保护的观察。",source:"https://www.shogakukan.co.jp/"},
+{ authorJp:"屋久ユウキ",id:"tomozaki",title:"弱势角色友崎君",original:"弱キャラ友崎くん",author:"屋久悠树",year:2016,category:"青春校园",tags:["校园","青春","成长","恋爱","社交","心理描写"],desc:"将人生比作一款大型游戏的高中生友崎，开始在同学的帮助下练习沟通、理解他人并面对现实中的挑战。作品聚焦自我改变与人际关系。",source:"https://gagagabunko.jp/"},
+{ authorJp:"裕夢",id:"chitose",title:"千岁同学在波子汽水瓶中",original:"千歳くんはラムネ瓶のなか",author:"裕梦",year:2019,category:"青春校园",tags:["青春","校园","恋爱","群像","心理描写","日常"],desc:"以校园人际关系为舞台，描绘一群高中生各自的烦恼、选择与成长。作品重视人物互动，也呈现青春群像中不同立场与情感。",source:"https://gagagabunko.jp/"},
+{ authorJp:"佐伯さん",id:"angel",title:"关于我在无意间被隔壁的天使变成废柴这件事",original:"お隣の天使様にいつの間にか駄目人間にされていた件",author:"佐伯さん",year:2019,category:"恋爱日常",tags:["恋爱","校园","日常","治愈","温馨","慢热"],desc:"独居的高中生与被称为“天使”的邻居少女，因为一次偶然开始互相照顾。故事以安静细腻的日常互动，描绘两人逐渐拉近的距离。",source:"https://ga.sbcr.jp/"},
+{ authorJp:"HERO",id:"horimiya",title:"堀与宫村",original:"ホリミヤ",author:"HERO / 萩原ダイスケ",year:2011,category:"恋爱日常",tags:["校园","恋爱","日常","友情","成长","喜剧"],desc:"在学校里展现出的形象，并不总是一个人的全部。两个性格与私下生活截然不同的学生逐渐了解彼此，也认识了周围伙伴的另一面。",source:"https://magazine.jp.square-enix.com/"},
+{ authorJp:"支倉凍砂",id:"spice",title:"狼与香辛料",original:"狼と香辛料",author:"支仓冻砂",year:2006,category:"科幻幻想",tags:["奇幻","旅行","经济","冒险","恋爱","伙伴"],desc:"旅行商人与拥有狼耳和尾巴的少女赫萝结伴同行，在城镇与商路之间经历交易、谈判和旅途故事。作品将奇幻世界观与经济博弈、人物关系结合。",source:"https://dengekibunko.jp/"},
+{ authorJp:"川原礫",id:"sao",title:"刀剑神域",original:"ソードアート・オンライン",author:"川原砾",year:2009,category:"异世界冒险",tags:["虚拟现实","科幻","冒险","战斗","恋爱","成长"],desc:"玩家进入高度沉浸式的虚拟世界后，游戏与现实的界线变得格外重要。故事围绕桐人与伙伴们的冒险、挑战和关系展开。",source:"https://dengekibunko.jp/"},
+{ authorJp:"長月達平",id:"rezero",title:"Re:从零开始的异世界生活",original:"Re:ゼロから始める異世界生活",author:"长月达平",year:2014,category:"异世界冒险",tags:["异世界","奇幻","冒险","心理描写","悬疑","成长","循环"],desc:"普通少年菜月昴突然来到异世界，在陌生环境中结识伙伴并卷入一连串事件。故事通过反复面对困境，探索选择、责任、恐惧与成长。",source:"https://www.kadokawa.co.jp/"},
+{ authorJp:"理不尽な孫の手",id:"mushoku",title:"无职转生",original:"無職転生 ～異世界行ったら本気だす～",author:"理不尽な孫の手",year:2014,category:"异世界冒险",tags:["异世界","奇幻","冒险","成长","家庭","魔法"],desc:"一名转生到异世界的男子决定认真面对新的人生。作品以较长时间跨度描写学习、旅行、家庭关系与个人成长。",source:"https://mfbooks.jp/"},
+{ authorJp:"暁なつめ",id:"konosuba",title:"为美好的世界献上祝福！",original:"この素晴らしい世界に祝福を！",author:"晓夏目",year:2013,category:"异世界冒险",tags:["异世界","奇幻","喜剧","冒险","伙伴","日常"],desc:"转生到奇幻世界的佐藤和真，与几位性格鲜明的伙伴组成队伍。冒险常常偏离预期，故事以吐槽、误会和团队日常制造轻松笑点。",source:"https://sneakerbunko.jp/"},
+{ authorJp:"香月美夜",id:"bookworm",title:"小书痴的下克上",original:"本好きの下剋上",author:"香月美夜",year:2015,category:"异世界冒险",tags:["异世界","奇幻","成长","日常","知识","社会"],desc:"热爱书籍的主人公转生到书籍稀少的世界，决定从零开始创造接触书本的机会。故事兼具生活细节、知识探索与社会结构描写。",source:"https://tobooks.jp/"},
+{ authorJp:"西尾維新",id:"monogatari",title:"物语系列",original:"〈物語〉シリーズ",author:"西尾维新",year:2006,category:"心理悬疑",tags:["心理描写","怪异","悬疑","对话","校园","超自然"],desc:"围绕少年与身边遭遇怪异事件的人们展开。大量机锋式对话、语言游戏与人物内心独白，构成独特的叙事风格。",source:"https://www.kodansha.co.jp/"},
+{ authorJp:"米澤穂信",id:"hyouka",title:"冰菓",original:"氷菓",author:"米泽穗信",year:2001,category:"心理悬疑",tags:["校园","推理","日常","悬疑","社团","观察"],desc:"节能主义的高中生折木奉太郎加入古典部，在看似平凡的校园生活中解开一个个日常谜题。故事以细微观察呈现青春与好奇心。",source:"https://www.kadokawa.co.jp/"},
+{ authorJp:"谷川流",id:"haruhi",title:"凉宫春日系列",original:"涼宮ハルヒシリーズ",author:"谷川流",year:2003,category:"科幻幻想",tags:["校园","科幻","超自然","社团","喜剧","悬疑"],desc:"古怪而充满行动力的凉宫春日成立社团，平凡的校园日常逐渐与不可思议的现象交织。作品融合科幻设定、喜剧和青春群像。",source:"https://www.kadokawa.co.jp/"},
+{ authorJp:"安里アサト",id:"86",title:"86—不存在的战区—",original:"86―エイティシックス―",author:"安里アサト",year:2017,category:"科幻幻想",tags:["科幻","战争","群像","心理描写","成长","社会"],desc:"在被划分为安全区域的国家背后，一群被排除在统计之外的少年少女承担着残酷任务。故事探讨偏见、身份、责任与人与人之间的理解。",source:"https://dengekibunko.jp/"},
+{ authorJp:"三秋縋",id:"threeDays",title:"三日间的幸福",original:"三日間の幸福",author:"三秋缒",year:2013,category:"治愈日常",tags:["人生","心理描写","情感","成长","感伤","治愈"],desc:"一名年轻人面对人生价值与时间的选择，在一段特殊经历中重新审视自己与他人的关系。篇幅不长，却着重描写情感与人生思考。",source:"https://www.mediafactory.co.jp/"},
+{ authorJp:"竹宮ゆゆこ",id:"dragon",title:"龙与虎",original:"とらドラ！",author:"竹宫悠由子",year:2006,category:"恋爱日常",tags:["校园","恋爱","喜剧","友情","成长","日常"],desc:"外表与性格形成反差的两名高中生，因为各自的暗恋对象而开始互相协助。计划之外的相处，让友情与情感逐渐发生变化。",source:"https://dengekibunko.jp/"}
+];
+
+curated.push(
+{authorJp:"雨森たきび",id:"makeine",title:"败犬女主太多了！",original:"負けヒロインが多すぎる！",aliases:["Makeine","Too Many Losing Heroines!"],author:"雨森焚火",year:2021,category:"青春校园",tags:["青春","校园","恋爱","喜剧","群像","友情"],desc:"围绕几位在恋爱故事中未能如愿的少女与身边同学展开，以轻快的校园喜剧呈现青春期的友情、失落与重新出发。",source:"https://gagagabunko.jp/"},
+{authorJp:"三河ごーすと",id:"gimai",title:"义妹生活",original:"義妹生活",aliases:["Days with My Stepsister"],author:"三河ごーすと",year:2021,category:"恋爱日常",tags:["日常","家庭","青春","心理描写","慢热","关系"],desc:"两位原本陌生的高中生因家庭变化成为兄妹，在保持距离与逐渐理解彼此之间，描绘细腻而克制的日常关系。",source:"https://mfbunkoj.jp/"},
+{authorJp:"燦々SUN",id:"alysa",title:"不时轻声地以俄语遮羞的邻座艾莉同学",original:"時々ボソッとロシア語でデレる隣のアーリャさん",aliases:["Alya Sometimes Hides Her Feelings in Russian"],author:"燦々SUN",year:2021,category:"青春校园",tags:["校园","恋爱","喜剧","日常","青春"],desc:"一位擅长用俄语表达真实心情的少女，与坐在邻座的同学展开校园互动。作品以误会、吐槽和逐渐靠近的关系构成轻松喜剧。",source:"https://sneakerbunko.jp/"},
+{authorJp:"白鳥士郎",id:"ryuo",title:"龙王的工作！",original:"りゅうおうのおしごと！",aliases:["The Ryuo's Work Is Never Done!"],author:"白鸟士郎",year:2015,category:"青春校园",tags:["将棋","成长","师徒","喜剧","竞技"],desc:"年轻的职业棋士与一位热爱将棋的少女相遇，故事围绕师徒关系、竞技训练、挫折与成长展开。",source:"https://ga.sbcr.jp/"},
+{authorJp:"橘公司",id:"datealive",title:"约会大作战",original:"デート・ア・ライブ",aliases:["Date A Live"],author:"橘公司",year:2011,category:"科幻幻想",tags:["科幻","校园","超自然","喜剧","恋爱","战斗"],desc:"神秘现象与日常校园生活交织，少年通过与特殊少女建立联系来应对接连发生的事件。作品结合科幻设定、喜剧和群像角色。",source:"https://fantasiabunko.jp/"},
+{authorJp:"竹宮ゆゆこ",id:"goldentime",title:"青春纪行",original:"ゴールデンタイム",aliases:["Golden Time"],author:"竹宫悠由子",year:2010,category:"恋爱日常",tags:["大学","恋爱","青春","友情","成长","心理描写"],desc:"故事从大学新生活开始，描绘年轻人在友情、恋爱与自我认同之间的摸索，以及面对过去和未来时的选择。",source:"https://dengekibunko.jp/"}
+);
+
+const knownAliases={"bunny": ["Rascal Does Not Dream", "Seishun Buta Yarou Series"], "oregairu": ["My Youth Romantic Comedy Is Wrong, As I Expected", "Yahari Ore no Seishun Love Comedy wa Machigatteiru"], "tomozaki": ["Bottom-Tier Character Tomozaki", "Jaku-Chara Tomozaki-kun"], "chitose": ["Chitose-kun wa Ramune Bin no Naka"], "angel": ["The Angel Next Door Spoils Me Rotten", "Otonari no Tenshi-sama"], "horimiya": ["Horimiya"], "spice": ["Spice and Wolf", "Ookami to Koushinryou"], "sao": ["Sword Art Online"], "rezero": ["Re:Zero - Starting Life in Another World"], "mushoku": ["Mushoku Tensei: Jobless Reincarnation"], "konosuba": ["KonoSuba: God's Blessing on This Wonderful World!"], "bookworm": ["Ascendance of a Bookworm", "Honzuki no Gekokujou"], "monogatari": ["Monogatari Series"], "hyouka": ["Hyouka"], "haruhi": ["The Melancholy of Haruhi Suzumiya"], "86": ["86—Eighty Six—", "Eighty Six"], "threeDays": ["Three Days of Happiness", "Mikkakan no Koufuku"], "dragon": ["Toradora!"]};
+curated.forEach(b=>{b.aliases=[...(b.aliases||[]),...(knownAliases[b.id]||[])];});
+const COVER_CACHE_KEY="qy_cover_cache_v4";
+function readCoverCache(){try{return JSON.parse(localStorage.getItem(COVER_CACHE_KEY)||"{}")}catch(e){return {}}}
+function writeCoverCache(v){try{localStorage.setItem(COVER_CACHE_KEY,JSON.stringify(v))}catch(e){}}
+
+function coverImageFailed(img){
+  const id=img?.dataset?.bookId;
+  if(id){
+    const cache=readCoverCache();delete cache[id];writeCoverCache(cache);
+    const book=all.find(b=>String(b.id)===String(id))||curated.find(b=>String(b.id)===String(id));
+    if(book){delete book.cover;delete book.coverProvider;delete book.coverRecord;}
+  }
+  if(img&&img.parentElement){
+    img.remove();
+    img.parentElement.classList.remove("has-image");
+    img.parentElement.classList.add("missing-cover");
+  }
+  if($("#detailCover")&&img?.closest("#detailCover")){
+    $("#detailRetryCover")?.classList.remove("hidden");
+  }
+}
+
+function normTitle(v=""){return String(v).toLowerCase().normalize("NFKC").replace(/[\s　・：:「」『』（）()〜～—―！!？?.,]/g,"")}
+function titleAliases(book){return [...new Set([book.original,book.title,...(book.aliases||[])].filter(Boolean).map(normTitle))]}
+function titleLooksRight(book,candidate){
+  const c=normTitle(candidate);
+  return !!c && titleAliases(book).some(a=>a===c);
+}
+async function getJson(url,options={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  try{const r=await fetch(url,{...options,signal:controller.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}
+  finally{clearTimeout(timer)}
+}
+async function findAniListCover(book){
+  for(const term of [book.original,book.title,...(book.aliases||[])]){
+    if(!term)continue;
+    const query=`query { Media(search:${JSON.stringify(term)},type:MANGA,format:NOVEL,isAdult:false){ id title{romaji english native} coverImage{extraLarge large} siteUrl } }`;
+    try{
+      const data=await getJson("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query})});
+      const m=data.data?.Media;if(!m)continue;
+      const names=[m.title?.native,m.title?.romaji,m.title?.english].filter(Boolean);
+      if(!names.some(n=>titleLooksRight(book,n)))continue;
+      const url=m.coverImage?.extraLarge||m.coverImage?.large;
+      if(url)return {url,provider:"AniList",recordUrl:m.siteUrl||"https://anilist.co/"};
+    }catch(e){}
+  }
+  return null;
+}
+async function findGoogleBooksCover(book){
+  for(const term of [book.original,book.title,...(book.aliases||[])]){
+    if(!term)continue;
+    try{
+      const url="https://www.googleapis.com/books/v1/volumes?q="+encodeURIComponent(`intitle:${term} inauthor:${book.authorJp||book.author}`)+"&maxResults=8&printType=books";
+      const data=await getJson(url);
+      for(const item of data.items||[]){
+        const v=item.volumeInfo||{};
+        if(!titleLooksRight(book,v.title))continue;
+        const expected=normTitle(book.authorJp||"");
+        if(expected&&v.authors?.length&&!v.authors.some(a=>normTitle(a).includes(expected)||expected.includes(normTitle(a))))continue;
+        let img=v.imageLinks?.extraLarge||v.imageLinks?.large||v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail;
+        if(img)return {url:img.replace(/^http:/,"https:").replace("&edge=curl","").replace("zoom=1","zoom=2"),provider:"Google Books",recordUrl:v.infoLink||item.selfLink};
+      }
+    }catch(e){}
+  }
+  return null;
+}
+async function findOpenLibraryCover(book){
+  for(const term of [book.original,book.title,...(book.aliases||[])]){
+    if(!term)continue;
+    try{
+      const data=await getJson("https://openlibrary.org/search.json?title="+encodeURIComponent(term)+"&limit=8");
+      for(const doc of data.docs||[]){
+        if(titleLooksRight(book,doc.title)&&doc.cover_i)return {url:`https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`,provider:"Open Library",recordUrl:doc.key?`https://openlibrary.org${doc.key}`:"https://openlibrary.org/"};
+      }
+    }catch(e){}
+  }
+  return null;
+}
+async function resolveBookCover(book){
+  const cache=readCoverCache();
+  if(cache[book.id]?.url){Object.assign(book,{cover:cache[book.id].url,coverProvider:cache[book.id].provider,coverRecord:cache[book.id].recordUrl});return true}
+  for(const resolver of [findAniListCover,findGoogleBooksCover,findOpenLibraryCover]){
+    try{const found=await resolver(book);if(found?.url){Object.assign(book,{cover:found.url,coverProvider:found.provider,coverRecord:found.recordUrl});cache[book.id]=found;writeCoverCache(cache);return true}}catch(e){}
+  }
+  return false;
+}
+let coverLookupBusy=false;
+async function loadCuratedCovers(){
+  if(coverLookupBusy)return;
+  coverLookupBusy=true;
+  const retryButton=$("#retryCovers");
+  if(retryButton){retryButton.disabled=true;retryButton.textContent="正在核验…";}
+  try{
+    const cache=readCoverCache();
+    curated.forEach(b=>{if(cache[b.id]?.url)Object.assign(b,{cover:cache[b.id].url,coverProvider:cache[b.id].provider,coverRecord:cache[b.id].recordUrl})});
+    render();
+    const pending=curated.filter(b=>!b.cover&&b.original);
+    let matched=curated.filter(b=>b.cover).length,completed=0;
+    for(let i=0;i<pending.length;i+=3){
+      const batch=pending.slice(i,i+3);
+      const results=await Promise.all(batch.map(async b=>({ok:await resolveBookCover(b)})));
+      matched+=results.filter(x=>x.ok).length;completed+=batch.length;render();
+      $("#apiStatus").textContent=`正在核对公开书目封面：已检查 ${completed}/${pending.length} 部；已匹配 ${matched}/${curated.length} 部。`;
+    }
+    const providers=[...new Set(curated.filter(b=>b.cover).map(b=>b.coverProvider))];
+    $("#apiStatus").textContent=`封面核对完成：${matched}/${curated.length} 部匹配到可追溯封面（${providers.join("、")||"暂无"}）。未匹配作品显示原创排版占位。`;
+  }catch(e){
+    $("#apiStatus").textContent="封面核验暂时失败，请确认网络连接后重试。";
+  }finally{
+    coverLookupBusy=false;
+    if(retryButton){retryButton.disabled=false;retryButton.textContent="重新核验缺失封面 ↻";}
+  }
+}
+
+const palette=[["#8f79d7","#e99bc1"],["#78a9ce","#a18bdd"],["#dc8fac","#f0bd9a"],["#6faeaa","#9d8bd5"],["#9a83c9","#e2a6d0"]];
+let all=[...curated], activeCategory="全部", currentQuery="", page=1, saved=JSON.parse(localStorage.getItem("qy_saved")||"[]"), currentDetail=null, currentView="home";
+const $=s=>document.querySelector(s);
+function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function card(b,i){let colors=palette[i%palette.length],isSaved=saved.includes(String(b.id));let tags=(b.tags||[]).slice(0,4),hasCover=!!b.cover;return `<article class="card"><div class="cover ${hasCover?"has-image":"missing-cover"}" style="--c1:${colors[0]};--c2:${colors[1]}">${hasCover?`<img src="${escapeHtml(b.cover)}" data-book-id="${escapeHtml(b.id)}" alt="${escapeHtml(b.title)} 封面" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="coverImageFailed(this)"><span class="cover-source">封面：${escapeHtml(b.coverProvider||"公开书目")}</span>`:""}<span class="spark s1">✧</span><span class="spark s2">✦</span><div class="cover-title">${escapeHtml(b.title)}</div><div class="cover-missing-note">官方封面待核验 · 资料占位设计</div></div><div class="card-body"><h3>${escapeHtml(b.title)}</h3><div class="meta">${escapeHtml(b.author||"作者资料待补")} · ${escapeHtml(b.year||"年份未知")}</div><p class="desc">${escapeHtml(b.desc||"暂无中文简介，可查看外部资料来源。")}</p><div class="tags">${tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("")}</div><div class="card-foot"><button class="smallbtn" data-detail="${escapeHtml(b.id)}">作品详情 ↗</button><button class="smallbtn ${isSaved?"saved":""}" data-save="${escapeHtml(b.id)}">${isSaved?"♥ 已收藏":"♡ 收藏"}</button></div></div></article>`}
+function matches(b,q){if(!q)return true;let hay=[b.title,b.original,b.author,b.authorJp,b.category,b.publisher,...(b.aliases||[]),...(b.tags||[]),b.desc].join(" ").toLowerCase();return q.toLowerCase().split(/[ ,，、+]+/).filter(Boolean).some(term=>hay.includes(term));}
+function render(){let list=all.filter(b=>(activeCategory==="全部"||b.category===activeCategory||(b.tags||[]).includes(activeCategory))&&matches(b,currentQuery));let sort=$("#sort").value;if(sort==="title")list.sort((a,b)=>a.title.localeCompare(b.title,"zh"));if(sort==="new")list.sort((a,b)=>(b.year||0)-(a.year||0));$("#resultTitle").textContent=currentQuery?`“${currentQuery}” 的探索结果`:activeCategory==="全部"?"为你精选":activeCategory;$("#resultSub").textContent=`当前展示 ${list.length} 部作品 · 精选文库与在线书目 · 封面优先匹配公开书目，未匹配时显示明确标记的原创排版占位`;$("#bookGrid").innerHTML=list.length?list.map(card).join(""):`<div class="empty"><span style="display:block;font-size:38px;margin-bottom:10px">📖✨</span>暂时没有找到匹配作品。<br>小书灵建议：试试“校园”“奇幻”这类更宽泛的关键词，或继续发现新书目。</div>`;$("#loadMore").classList.toggle("hidden",!!currentQuery&&list.length>0);$("#bookGrid").querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));$("#bookGrid").querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));}
+function toggleSave(id){
+  id=String(id);
+  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+  localStorage.setItem("qy_saved",JSON.stringify(saved));
+  showToast(saved.includes(id)?"已加入收藏书架 ♡":"已从收藏中移除");
+  if(currentView==="saved")showView("saved");else render();
+  if($("#detailPage")&&!$("#detailPage").classList.contains("hidden")&&currentDetail)
+    $("#detailSave").textContent=saved.includes(String(currentDetail.id))?"♥ 已收藏":"♡ 加入收藏";
+}
+function renderRecentShelf(){
+  const ids=JSON.parse(localStorage.getItem("qy_recent")||"[]");
+  const books=ids.map(id=>all.find(b=>String(b.id)===String(id))||curated.find(b=>String(b.id)===String(id))).filter(Boolean).slice(0,4);
+  const section=$("#recentShelf"),grid=$("#recentGrid");
+  if(!section||!grid)return;
+  section.classList.toggle("hidden",books.length===0);
+  grid.innerHTML=books.length?books.map(card).join(""):"";
+  grid.querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));
+  grid.querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));
+}
+
+function publisherName(book){
+  const url=String(book.source||"");
+  const map=[
+    ["dengekibunko.jp","电击文库"],["shogakukan.co.jp","小学馆"],["gagagabunko.jp","GAGAGA 文库"],
+    ["ga.sbcr.jp","GA 文库"],["kadokawa.co.jp","KADOKAWA"],["mfbooks.jp","MF Books"],
+    ["mfbunkoj.jp","MF 文库 J"],["sneakerbunko.jp","Sneaker 文库"],["tobooks.jp","TO Books"],
+    ["kodansha.co.jp","讲谈社"],["square-enix.com","Square Enix"],["jp.square-enix.com","Square Enix"],
+    ["fantasiabunko.jp","富士见 Fantasia 文库"],["mediafactory.co.jp","Media Factory"]
+  ];
+  const found=map.find(x=>url.includes(x[0]));
+  return book.publisher||found?.[1]||"请以官方书目页面为准";
+}
+function relatedFor(book){
+  const sourceTags=new Set((book.tags||[]).map(x=>String(x).toLowerCase()));
+  return all.filter(x=>String(x.id)!==String(book.id)).map(x=>{
+    const tags=(x.tags||[]).map(t=>String(t).toLowerCase());
+    let score=tags.filter(t=>sourceTags.has(t)).length;
+    if(x.category&&x.category===book.category)score+=2;
+    return {book:x,score};
+  }).sort((a,b)=>b.score-a.score).filter(x=>x.score>0).slice(0,4).map(x=>x.book);
+}
+function publicationStatusLabel(status){
+  const labels={FINISHED:"已完结（公开书目状态）",RELEASING:"连载 / 出版中（公开书目状态）",NOT_YET_RELEASED:"尚未发行",CANCELLED:"已取消",HIATUS:"暂时停止更新"};
+  return labels[status]||"待出版社核验";
+}
+function formatLabel(format){
+  const labels={NOVEL:"轻小说",MANGA:"漫画",ONE_SHOT:"短篇漫画",SPECIAL:"特别篇"};
+  return labels[format]||format||"待核验";
+}
+function originLabel(origin){
+  const labels={JP:"日本",CN:"中国",KR:"韩国",US:"美国",TW:"台湾地区"};
+  return labels[origin]||origin||"待核验";
+}
+function detailFact(label,value){
+  return `<div class="fact-chip"><small>${escapeHtml(label)}</small><b>${escapeHtml(value||"待核验")}</b></div>`;
+}
+function publicationCell(label,value){
+  return `<div class="publication-cell"><small>${escapeHtml(label)}</small><b>${escapeHtml(value||"待核验")}</b></div>`;
+}
+function detail(id){
+  const b=all.find(x=>String(x.id)===String(id))||curated.find(x=>String(x.id)===String(id));
+  if(!b)return;
+  currentDetail=b;
+  currentView="detail";
+  const cover=b.cover
+    ? `<img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)} 封面" data-book-id="${escapeHtml(b.id)}" onerror="coverImageFailed(this);this.parentElement.innerHTML='<div class=&quot;detail-cover-placeholder&quot;>${escapeHtml(b.title)}</div><div class=&quot;detail-cover-label&quot;>官方封面待核验</div>'"> <div class="detail-cover-label">${escapeHtml(b.coverProvider||"公开书目封面")}</div>`
+    : `<div class="detail-cover-placeholder">${escapeHtml(b.title)}</div><div class="detail-cover-label">官方封面待核验 · 原创排版</div>`;
+  $("#detailCover").innerHTML=cover;
+  $("#detailTitle").textContent=b.title;
+  $("#detailOriginal").textContent=[b.original,b.aliases?.[0]].filter(Boolean).join("　／　");
+  $("#detailSummary").textContent=b.desc||"目前没有可用的中文简介，请打开官方资料页核对作品内容。";
+  $("#detailTags").innerHTML=(b.tags||[]).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join("");
+  $("#detailOfficial").href=b.source||b.url||"https://anilist.co/";
+  $("#detailSave").textContent=saved.includes(String(id))?"♥ 已收藏":"♡ 加入收藏";
+  $("#detailRetryCover").classList.toggle("hidden",!!b.cover);
+  $("#detailRetryCover").onclick=async()=>{
+    const button=$("#detailRetryCover");button.disabled=true;button.textContent="正在核对…";
+    const ok=await resolveBookCover(b);
+    if(ok){
+      $("#detailCover").innerHTML=`<img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)} 封面" onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;detail-cover-placeholder&quot;>${escapeHtml(b.title)}</div><div class=&quot;detail-cover-label&quot;>官方封面待核验</div>'"><div class="detail-cover-label">${escapeHtml(b.coverProvider||"公开书目封面")}</div>`;
+      $("#detailRetryCover").classList.add("hidden");
+      $("#detailSources").innerHTML=$("#detailSources").innerHTML.replace("尚未找到可验证封面","已找到封面记录");
+      showToast("找到可追溯封面来源了 ♡");
+    }else{
+      button.disabled=false;button.textContent="暂未找到，稍后再试 ↻";showToast("暂时没有匹配到可靠封面");
+    }
+  };
+  $("#detailFacts").innerHTML=[
+    detailFact("作者",b.author||"作者资料待核验"),
+    detailFact("日文作者名",b.authorJp||"未收录"),
+    detailFact("初始出版年份",b.year?String(b.year):"待核验"),
+    detailFact("题材分类",b.category||"待分类"),
+    detailFact("出版社 / 文库",publisherName(b)),
+    detailFact("资料来源",b.dataSource||"精选书目 · 编辑整理"),
+    detailFact("资料更新时间",b.updatedAt?new Date(Number(b.updatedAt)*1000).toLocaleDateString("zh-CN"):"编辑文库")
+  ].join("");
+  $("#publicationFacts").innerHTML=[
+    publicationCell("作品原名",b.original||"未收录"),
+    publicationCell("中文名称",b.title),
+    publicationCell("作者",b.author||"待核验"),
+    publicationCell("日文作者名",b.authorJp||"待核验"),
+    publicationCell("出版社 / 文库",publisherName(b)),
+    publicationCell("出版年份",b.year?String(b.year):"待核验"),
+    publicationCell("原版地区",originLabel(b.countryOfOrigin)),
+    publicationCell("作品形式",formatLabel(b.format)),
+    publicationCell("系列名称",b.series||b.title),
+    publicationCell("出版状态",publicationStatusLabel(b.publicationStatus))
+  ].join("");
+  const volText=Array.isArray(b.volumes)&&b.volumes.length
+    ? "已收录卷目："+b.volumes.map(v=>typeof v==="string"?v:(v.title||v.volume||"")).filter(Boolean).join("、")
+    : (Number.isFinite(Number(b.volumes))&&Number(b.volumes)>0
+      ? `公开书目记录：${b.volumes} 卷。此数字可能不是当前在售卷数，仍建议以出版社最新目录核对。`
+      : "系列卷数、最新卷、外传与阅读顺序尚未逐卷核验。请通过出版社官方页面确认具体版本，避免把不同地区版次或漫画版混在一起。");
+
+  $("#volumeNote").textContent=volText;
+  const sources=[];
+  if(b.source)sources.push(`<div class="source-row"><div><b>出版社 / 官方资料入口</b><small>${escapeHtml(b.source)}</small></div><a href="${escapeHtml(b.source)}" target="_blank" rel="noopener">打开 ↗</a></div>`);
+  if(b.coverRecord)sources.push(`<div class="source-row"><div><b>封面书目记录 · ${escapeHtml(b.coverProvider||"公开书目")}</b><small>${escapeHtml(b.coverRecord)}</small></div><a href="${escapeHtml(b.coverRecord)}" target="_blank" rel="noopener">核对 ↗</a></div>`);
+  if(b.url&&b.url!==b.source)sources.push(`<div class="source-row"><div><b>补充资料来源</b><small>${escapeHtml(b.url)}</small></div><a href="${escapeHtml(b.url)}" target="_blank" rel="noopener">打开 ↗</a></div>`);
+  sources.push(`<div class="source-row"><div><b>封面匹配状态</b><small>${b.cover?("已匹配："+(b.coverProvider||"公开书目")+"；以所链接记录为依据。"):"尚未找到可验证封面；当前显示原创排版占位，不代表官方封面。"}</small></div><span class="badge">${b.cover?"已匹配":"待核验"}</span></div>`);
+  $("#detailSources").innerHTML=`<div class="source-list">${sources.join("")}</div>`;
+  const related=relatedFor(b);
+  $("#relatedGrid").innerHTML=related.length?related.map(card).join(""):`<div class="empty">暂时没有足够相似标签的推荐作品。</div>`;
+  $("#relatedGrid").querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));
+  $("#relatedGrid").querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));
+  $("#detailSave").onclick=()=>{toggleSave(id);$("#detailSave").textContent=saved.includes(String(id))?"♥ 已收藏":"♡ 加入收藏";};
+  $("#detailShare").onclick=async()=>{
+    const url=location.href.split("#")[0]+"#book/"+encodeURIComponent(String(id));
+    try{
+      if(navigator.share)await navigator.share({title:b.title,text:"在轻阅书房发现："+b.title,url});
+      else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);showToast("作品链接已复制");}
+      else showToast("可复制浏览器地址分享这本书");
+    }catch(e){}
+  };
+  const recentItems=JSON.parse(localStorage.getItem("qy_recent")||"[]").filter(x=>x!==String(id));
+  recentItems.unshift(String(id));localStorage.setItem("qy_recent",JSON.stringify(recentItems.slice(0,12)));renderRecentShelf();
+  $("#detailPage").classList.remove("hidden");
+  $("#hero").classList.add("hidden");$("#publicUpdates").classList.add("hidden");
+  $("#editorial").classList.add("hidden");$("#resources").classList.add("hidden");$("#recentShelf").classList.add("hidden");
+  $("#explore").classList.add("hidden");$("#results").classList.add("hidden");$("#about").classList.add("hidden");
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  if(location.hash!=="#book/"+encodeURIComponent(String(id)))window.history.pushState({bookId:String(id)},"","#book/"+encodeURIComponent(String(id)));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function discover(){let q=$("#q").value.trim();if(q){if(q!==currentQuery)page=1;currentQuery=q;activeCategory="全部";document.querySelectorAll("[data-category]").forEach(x=>x.classList.toggle("active",x.dataset.category==="全部"));render(); }else if(currentQuery){currentQuery="";page=1;}$("#apiStatus").textContent="正在连接公开书目数据源……";$("#loadMore").disabled=true;let got=0;try{let query=`query { Page(page: ${page}, perPage: 24) { pageInfo { hasNextPage } media(type: MANGA, format: NOVEL, search: ${q ? JSON.stringify(q) : "null"}, sort: START_DATE_DESC, isAdult: false) { id title { romaji english native } description(asHtml: false) startDate { year } volumes status countryOfOrigin format genres tags { name rank } siteUrl coverImage { extraLarge large } staff(sort: RELEVANCE, perPage: 5) { edges { role node { name { full native } } } } } } }`;let res=await fetch("https://graphql.anilist.co",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query})});if(!res.ok)throw Error("AniList "+res.status);let data=await res.json();let items=data.data.Page.media||[];for(let m of items){let title=m.title.english||m.title.romaji||m.title.native;if(!title)continue;let id="ani-"+m.id;if(all.some(x=>String(x.id)===id))continue;let sourceTitle=m.title.native||m.title.romaji||title;if(all.some(x=>titleLooksRight(x,sourceTitle)||titleLooksRight(x,title)))continue;let tags=[...(m.genres||[]),...(m.tags||[]).filter(t=>t.rank>=40).map(t=>t.name)].slice(0,10);let staff=m.staff?.edges||[];let authorEdge=staff.find(e=>/story|original/i.test(e.role||""))||staff[0];let author=authorEdge?.node?.name?.full||"作者信息请查看来源";let cover=m.coverImage?.extraLarge||m.coverImage?.large;all.push({id,title,original:m.title.native||m.title.romaji,author,year:m.startDate.year,volumes:m.volumes,publicationStatus:m.status,countryOfOrigin:m.countryOfOrigin,format:m.format,category:mapCategory(tags),tags,desc:stripHtml(m.description||"暂无简介。"),source:m.siteUrl,dataSource:"AniList",cover,coverProvider:cover?"AniList":undefined,coverRecord:m.siteUrl});got++;}page++;}catch(e){$("#apiStatus").textContent="AniList 暂时无法访问（"+e.message+"）。可稍后重试，精选文库仍可正常使用。";}$("#apiStatus").textContent=got?`已从 AniList 新发现 ${got} 条小说书目。资料会随每次请求继续扩充；外部数据需自行核验。`:"没有获取到新书目。可能已加载过、网络受限或 API 暂不可用。";$("#loadMore").disabled=false;render();}
+function mapCategory(tags){let t=tags.join(" ").toLowerCase();if(/school|校园|青春|romance/.test(t))return"青春校园";if(/isekai|fantasy|异世界|奇幻|adventure/.test(t))return"异世界冒险";if(/mystery|心理|推理|悬疑/.test(t))return"心理悬疑";if(/slice of life|治愈|日常/.test(t))return"治愈日常";return"科幻幻想";}
+function stripHtml(s){let d=document.createElement("div");d.innerHTML=s;return (d.textContent||d.innerText||"").replace(/\s+/g," ").trim().slice(0,650);}
+function showView(v){
+  currentView=v;
+  $("#detailPage").classList.add("hidden");
+  const homeHidden=v==="about"||v==="saved";
+  $("#hero").classList.toggle("hidden",homeHidden);
+  $("#explore").classList.toggle("hidden",homeHidden);
+  $("#publicUpdates").classList.toggle("hidden",homeHidden);
+  $("#editorial").classList.toggle("hidden",homeHidden);
+  $("#resources").classList.toggle("hidden",homeHidden);
+  $("#recentShelf").classList.toggle("hidden",homeHidden||!JSON.parse(localStorage.getItem("qy_recent")||"[]").length);
+  $("#results").classList.toggle("hidden",v==="about");
+  $("#about").classList.toggle("hidden",v!=="about");
+  if(v==="saved"){
+    activeCategory="全部";currentQuery="";
+    const savedBooks=all.filter(b=>saved.includes(String(b.id)));
+    $("#resultTitle").textContent="我的收藏";
+    $("#resultSub").textContent="保存在当前浏览器中的收藏作品";
+    $("#bookGrid").innerHTML=savedBooks.length?savedBooks.map(card).join(""):`<div class="empty">还没有收藏作品。<br>去发现页面挑选感兴趣的小说吧。</div>`;
+    $("#loadMore").classList.add("hidden");
+    $("#bookGrid").querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));
+    $("#bookGrid").querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));
+  }else if(v==="home"){
+    $("#loadMore").classList.remove("hidden");render();renderRecentShelf();
+  }
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===v));
+}
+$("#detailBack").onclick=()=>{window.history.replaceState({view:"home"},"",location.pathname+location.search);showView("home");render();window.scrollTo({top:0,behavior:"smooth"});};
+window.addEventListener("popstate",()=>{const match=location.hash.match(/^#book\/(.+)$/);if(match)detail(decodeURIComponent(match[1]));else{showView("home");render();}});
+$("#searchBtn").onclick=()=>discover();$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")discover()});$("#loadMore").onclick=discover;$("#retryCovers").onclick=()=>loadCuratedCovers();$("#sort").onchange=render;$("#closeModal").onclick=()=>$("#modal").classList.remove("show");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("show")};
+document.querySelectorAll("nav button").forEach(x=>x.onclick=()=>{
+  const view=x.dataset.view;
+  if(view==="publishers"||view==="updates"){
+    showView("home");
+    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===x));
+    const target=document.getElementById(view==="publishers"?"resources":"publicUpdates");
+    target?.scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  showView(view);if(view==="home")render();
+});
+document.querySelectorAll("[data-category]").forEach(x=>x.onclick=()=>{activeCategory=x.dataset.category;currentQuery="";document.querySelectorAll("[data-category]").forEach(y=>y.classList.toggle("active",y===x));render()});
+document.querySelectorAll("[data-tag]").forEach(x=>x.onclick=()=>{$("#q").value=x.dataset.tag;discover()});
+document.querySelectorAll("[data-editorial]").forEach(x=>x.onclick=()=>{$("#q").value=x.dataset.editorial;discover();document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});});
+
+const tips=[
+["标签组合更精准","试试同时输入“校园 + 心理描写”，更容易找到合口味的作品。"],
+["先看故事氛围","想轻松一点可以从日常、喜剧开始；想沉浸剧情，可以试试悬疑、成长或奇幻。"],
+["别忽略系列顺序","喜欢某部作品后，记得查看系列关系与出版信息，避免从中间卷数开始。"],
+["收藏你的灵感","遇到感兴趣的作品先点收藏，之后可以回到“我的收藏”慢慢挑选。"],
+["中文译名可能不同","同一部轻小说可能存在不同译名，也可以尝试日文原名或作者名搜索。"]
+];
+let tipIndex=Math.floor(Math.random()*tips.length);
+function setTip(){let t=tips[tipIndex];$("#tipTitle").textContent=t[0];$("#tipText").textContent=t[1];}
+$("#nextTip").onclick=()=>{tipIndex=(tipIndex+1)%tips.length;setTip();};
+function setDaily(){let b=curated[Math.floor(Math.random()*curated.length)];$("#dailyTitle").textContent=b.title;$("#dailyReason").textContent=(b.tags||[]).slice(0,3).join(" · ")+"　今天不妨认识它。";$("#dailyOpen").onclick=()=>detail(b.id);}
+function showToast(msg){let el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove("show"),1900);}
+setTip();setDaily();
+render();
+renderRecentShelf();
+loadCuratedCovers();
+loadPublishedCatalog();
+const initialBookRoute=location.hash.match(/^#book\/(.+)$/);
+if(initialBookRoute){const id=decodeURIComponent(initialBookRoute[1]);if(all.some(b=>String(b.id)===id))detail(id);}
+
+async function loadPublishedCatalog(){
+  const summary=$("#catalogSummary"), stamp=$("#catalogUpdated"), grid=$("#updatesGrid");
+  try{
+    const response=await fetch("data/catalog.json?ts="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("catalog.json unavailable");
+    const catalog=await response.json();
+    const entries=Array.isArray(catalog.items)?catalog.items:[];
+    const seen=new Set(all.map(b=>String(b.id)));
+    let added=0;
+    for(const item of entries){
+      const id=String(item.id||"");
+      if(!id||seen.has(id))continue;
+      all.push(item);seen.add(id);added++;
+    }
+    const recent=entries.slice(0,8);
+    grid.innerHTML=recent.length?recent.map(card).join(""):'<div class="empty">公开目录正在建立中，稍后会显示自动收录的作品。</div>';
+    grid.querySelectorAll("[data-detail]").forEach(x=>x.onclick=()=>detail(x.dataset.detail));
+    grid.querySelectorAll("[data-save]").forEach(x=>x.onclick=()=>toggleSave(x.dataset.save));
+    const when=catalog.updatedAt?new Date(catalog.updatedAt):null;
+    const dateText=when&&!Number.isNaN(when.getTime())?when.toLocaleString("zh-CN",{dateStyle:"medium",timeStyle:"short"}):"尚未生成";
+    stamp.textContent="目录更新："+dateText;
+    summary.textContent=`公开目录 ${entries.length} 部 · 本次页面新增 ${added} 部 · 每日自动检查更新`;
+    if(entries.length)$("#apiStatus").textContent=`公开目录已载入 ${entries.length} 部作品；目录最后更新：${dateText}。`;
+  }catch(e){
+    summary.textContent="自动目录尚未部署或暂时不可用；精选书单与在线发现仍可使用。";
+    stamp.textContent="等待首次自动更新";
+    grid.innerHTML='<div class="empty">自动更新目录将在 GitHub Pages 部署并首次运行更新任务后出现。</div>';
+  }
+  render();
+  renderRecentShelf();
+  if(currentView==="saved")showView("saved");
+  const sharedRoute=location.hash.match(/^#book\/(.+)$/);
+  if(sharedRoute){
+    const sharedId=decodeURIComponent(sharedRoute[1]);
+    if(all.some(b=>String(b.id)===sharedId))detail(sharedId);
+  }
+}
+
+
+// v4.7: expressive companion, playful interactions, and remembered placement
+(function(){
+  const petals=document.getElementById("qy-petals");
+  if(petals){
+    for(let i=0;i<22;i++){
+      const p=document.createElement("i");p.className="qy-petal";
+      p.style.left=(Math.random()*100)+"%";
+      p.style.animationDuration=(15+Math.random()*22)+"s";
+      p.style.animationDelay=(-Math.random()*32)+"s";
+      p.style.opacity=(.28+Math.random()*.58).toFixed(2);
+      p.style.transform="scale("+(0.5+Math.random()*.9).toFixed(2)+")";
+      petals.appendChild(p);
+    }
+  }
+  const pet=document.getElementById("qy-companion");
+  const stage=document.getElementById("qy-pet-stage");
+  const bubble=document.getElementById("qy-pet-text");
+  const sprite=document.getElementById("qy-pet-sprite");
+  const mood=document.querySelector("#qy-companion .pet-name");
+  if(!pet||!stage||!bubble||!sprite)return;
+
+  const poses=[
+    {file:"plush",mood:"软乎乎",line:["今天想抱着兔兔陪你看书～","兔兔今天也很乖！你要摸摸它吗？","这里的夜景好漂亮呀，想再待一会儿。"]},
+    {file:"wave",mood:"好奇",line:["呀，你来啦！今天也一起找有趣的故事吧～","欸嘿，今天的书架好像又长高了一点！","欢迎回来！我刚刚发现了一本新书哦。"]},
+    {file:"snack",mood:"馋嘴",line:["咔嚓咔嚓……嗯？才没有偷吃点心呢！","点心分你一半！不过饼干屑归我。","补充能量完成！继续探索书架！"]},
+    {file:"sleepy",mood:"困困",line:["哈啊……刚才只是闭目养神，真的没有睡着。","书房的夜色好舒服……再看一页就休息。","唔，差点把书当枕头了。"]},
+    {file:"surprised",mood:"震惊",line:["诶？！发现了什么不得了的新书吗？","哇！这个标题听起来很有意思！","等一下等一下，我要把它记进书单！"]},
+    {file:"wink",mood:"得意",line:["这本我觉得不错哦。要不要看看？","嘿嘿，今天的推荐眼光也很准！","交给我吧，找故事可是我的强项！"]},
+    {file:"reading",mood:"认真",line:["嘘——我看到精彩的地方了。","这段人物心理写得真细腻呀。","读完这一章，我们再去发现下一本。"]},
+    {file:"lounging",mood:"放松",line:["趴在软软的枕头上看书最舒服啦。","小猫已经睡着了……我们也小声一点。","今天就慢慢来，不用急着把书架逛完。"]}
+  ];
+  let pose=0,drag=false,startX=0,startY=0,baseX=0,baseY=0,moved=false,hideTimer;
+  const random=a=>a[Math.floor(Math.random()*a.length)];
+  function say(message){
+    bubble.textContent=message;pet.classList.add("talking");
+    clearTimeout(hideTimer);hideTimer=setTimeout(()=>pet.classList.remove("talking"),5200);
+  }
+  function setPose(n,showText=true){
+    pose=(n+poses.length)%poses.length;
+    sprite.src="assets/pet/"+poses[pose].file+".webp";
+    if(mood)mood.textContent="✦ 小书灵 · 今日心情："+poses[pose].mood;
+    if(showText)say(random(poses[pose].line));
+  }
+  function bounce(){
+    stage.classList.remove("poke");void stage.offsetWidth;stage.classList.add("poke");
+  }
+  function petMe(){bounce();setPose((pose+1)%poses.length,true);}
+  function feed(){
+    bounce();setPose(2,false);say(random(["哇！是给我的吗？谢谢你～","咬一口……嗯！幸福值增加了！","好吃！我决定今天对你特别好！"]));
+  }
+  stage.addEventListener("click",()=>{if(!moved)petMe();});
+  document.getElementById("qy-pet-chat").addEventListener("click",petMe);
+  document.getElementById("qy-pet-feed").addEventListener("click",feed);
+  function hug(){
+    bounce();setPose(0,false);
+    say(random(["抱住兔兔啦！今天的幸福感满满～","兔兔软乎乎的，分你一点治愈能量！","一起抱抱，今天也辛苦啦。"]));
+  }
+  document.getElementById("qy-pet-hug").addEventListener("click",hug);
+
+  function minimize(){
+    pet.classList.add("minimized");
+    const controls=pet.querySelector(".pet-controls");
+    controls.innerHTML='<button id="qy-pet-show">✦ 把她叫回来</button>';
+    document.getElementById("qy-pet-show").addEventListener("click",()=>{
+      pet.classList.remove("minimized");
+      controls.innerHTML='<button id="qy-pet-chat">摸摸头 ♡</button><button id="qy-pet-feed">投喂点心 🍪</button><button id="qy-pet-hug">抱抱兔兔 ♡</button><button id="qy-pet-hide">先休息</button>';
+      document.getElementById("qy-pet-chat").addEventListener("click",petMe);
+      document.getElementById("qy-pet-feed").addEventListener("click",feed);
+      document.getElementById("qy-pet-hug").addEventListener("click",hug);
+      document.getElementById("qy-pet-hide").addEventListener("click",minimize);
+      say("我回来啦！刚才去书架那边转了一圈。");
+    });
+  }
+  document.getElementById("qy-pet-hide").addEventListener("click",minimize);
+
+  try{
+    const pos=JSON.parse(localStorage.getItem("qy_pet_position")||"null");
+    if(pos&&Number.isFinite(pos.right)&&Number.isFinite(pos.bottom)){
+      pet.style.right=Math.max(0,Math.min(window.innerWidth-100,pos.right))+"px";
+      pet.style.bottom=Math.max(0,Math.min(window.innerHeight-100,pos.bottom))+"px";
+    }
+  }catch(e){}
+  stage.addEventListener("pointerdown",e=>{
+    drag=true;moved=false;startX=e.clientX;startY=e.clientY;
+    const r=pet.getBoundingClientRect();baseX=window.innerWidth-r.right;baseY=window.innerHeight-r.bottom;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.abs(dx)+Math.abs(dy)>7)moved=true;
+    if(moved){
+      const right=Math.max(0,Math.min(window.innerWidth-100,baseX-dx));
+      const bottom=Math.max(0,Math.min(window.innerHeight-100,baseY-dy));
+      pet.style.right=right+"px";pet.style.bottom=bottom+"px";
+    }
+  });
+  function finishDrag(){
+    drag=false;
+    if(moved){try{localStorage.setItem("qy_pet_position",JSON.stringify({right:parseFloat(pet.style.right)||0,bottom:parseFloat(pet.style.bottom)||0}));}catch(e){}}
+    setTimeout(()=>moved=false,120);
+  }
+  stage.addEventListener("pointerup",finishDrag);
+  stage.addEventListener("pointercancel",finishDrag);
+
+  setTimeout(()=>say("唔……你终于来啦。摸摸头或者给我一块点心？"),1600);
+  setInterval(()=>{
+    if(!pet.classList.contains("minimized")&&!pet.classList.contains("talking")){
+      const next=random([0,1,2,3,5,7]);setPose(next,false);
+      if(Math.random()>.55)say(random(["我去窗边看了一会儿星星。","书架那边好像有新书的香味！","要不要换个心情，看看别的题材？"]));
+    }
+  },16000);
+})();
+
+</script></body></html>
